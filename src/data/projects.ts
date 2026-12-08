@@ -164,7 +164,7 @@ export const projects: MuseProject[] = [
     process: ["Reason", "Read files", "Review", "Write report"],
     category: ["local-ai", "software-development"],
     badges: ["official-meta", "open-source"],
-    sourceHref: "https://github.com/meta-models/meta-oss-cookbook/tree/main/agentic-fundamentals",
+    sourceHref: "https://github.com/meta-models/meta-oss-cookbook/tree/main/muse-glimmer/agentic-fundamentals",
     sourceLabel: "Meta open-source examples",
     limitations: ["Hardware dependent", "Weaker than Spark on difficult tasks"],
   },

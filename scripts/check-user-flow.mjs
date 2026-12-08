@@ -1,34 +1,8 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { dirname, resolve } from 'node:path';
-import vm from 'node:vm';
-import ts from 'typescript';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { loader } from './load-ts.mjs';
 const root = process.cwd();
-const require = createRequire(import.meta.url);
-function loader(env) {
-  const cache = new Map();
-  function load(file) {
-    const path = resolve(root, file);
-    if (cache.has(path)) return cache.get(path).exports;
-    const loadedModule = { exports: {} };
-    cache.set(path, loadedModule);
-    const code = ts.transpileModule(readFileSync(path, 'utf8'), {
-      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
-      fileName: path,
-    }).outputText;
-    const localRequire = specifier => {
-      if (!specifier.startsWith('@/') && !specifier.startsWith('.')) return require(specifier);
-      const base = specifier.startsWith('@/') ? resolve(root, 'src', specifier.slice(2)) : resolve(dirname(path), specifier);
-      const target = [base, `${base}.ts`, `${base}.tsx`].find(existsSync);
-      assert.ok(target, `Cannot resolve ${specifier}`);
-      return load(target);
-    };
-    vm.runInNewContext(code, { module: loadedModule, exports: loadedModule.exports, require: localRequire, process: { env }, URL }, { filename: path });
-    return loadedModule.exports;
-  }
-  return load;
-}
 
 const load = loader({});
 const { searchGuide } = load('src/lib/search.ts');
@@ -37,9 +11,9 @@ const expectations = [
   ['what can muse do', '/use-cases'], ['what can meta muse do?', '/use-cases'],
   ['privacy', '/safety'], ['approval', '/safety#permissions'], ['permissions', '/safety#permissions'],
   ['muse', '/explore/muse'], ['spark', '/explore/spark'], ['glimmer', '/explore/glimmer'], ['code', '/explore/code'],
-  ['Muse Voice Transcribe', '/explore/voice'], ['pricing', '/explore/muse#specifications'],
+  ['Muse Voice Transcribe', '/explore/voice'], ['pricing', '/pricing'],
   ['voice pricing', '/explore/voice#specifications'], ['spark pricing', '/explore/spark#specifications'],
-  ['is muse free?', '/explore/muse#specifications'], ['free', '/explore/muse#specifications'], ['how to start', '/#sources'],
+  ['is muse free?', '/explore/muse#specifications'], ['free', '/explore/muse#specifications'], ['how to start', '/guides'],
   ['code pricing', '/explore/code#specifications'], ['image pricing', '/explore/image#specifications'],
   ['small business', '/use-cases/business-workflows'], ['artifacts', '/explore/muse'], ['memory', '/explore/muse'],
   ['tokens', '/explore/spark'], ['spar', '/explore/spark'], ['priv', '/safety'], ['   PRIVACY  ', '/safety'],
@@ -48,6 +22,10 @@ const expectations = [
   ['spark open', '/explore/spark-open'], ['open weights', '/explore/spark-open'], ['segment anything', '/explore/sam'],
   ['sam-3.1', '/explore/sam'], ['charm', '/explore/charm'], ['charm price', '/explore/charm#specifications'],
   ['spaces', '/explore/muse'], ['muse ember', '/explore/ember'],
+  ['compare', '/comparison'], ['wonder vs spark', '/comparison'], ['pricing calculator', '/pricing'], ['cost calculator', '/pricing'],
+  ['api key', '/guides/quickstart'], ['quickstart', '/guides/quickstart'], ['rss', '/updates'], ['guides', '/guides'],
+  ['self hosting', '/guides/self-host-open-weights'], ['choose a model', '/guides/choose-a-model'], ['reduce costs', '/guides/control-costs'],
+  ['how to use muse', '/guides/using-muse'], ['glimmer pricing', '/pricing'], ['how it works', '/how-it-works'],
 ];
 for (const [query, expected] of expectations) {
   const hits = searchGuide(query);
@@ -61,9 +39,11 @@ assert.ok(searchGuide('code pricing')[0].hint.includes('$5/month'));
 assert.ok(searchGuide('code pricing')[0].hint.includes('$200/month'));
 assert.ok(searchGuide('wonder pricing')[0].hint.includes('$4.00 input'));
 assert.ok(searchGuide('ember pricing')[0].hint.includes('above that'));
+assert.ok(searchGuide('ember pricing')[0].hint.includes('$0.012 cached input'), 'Sub-cent rates must not be rounded');
 assert.equal(searchGuide('zzzz-no-matches-12345').length, 0);
 assert.deepEqual(searchGuide('  '), searchGuide(''));
-assert.ok(searchGuide('free').every(hit => hit.href === '/#sources' || hit.group === 'Product specifications'));
+assert.ok(searchGuide('free').every(hit => hit.href === '/guides#official' || hit.href === '/pricing' || hit.group === 'Product specifications'));
+assert.ok(searchGuide('glimmer pricing')[0].hint.includes('Free to download'));
 const { productGuide } = load('src/data/product-guide.ts');
 const { models } = load('src/data/models.ts');
 const { additionalProducts } = load('src/data/products.ts');
@@ -97,4 +77,45 @@ for (const product of [...models, ...additionalProducts]) {
   assert.equal(new Set(links).size, links.length, `Duplicate relationship for ${product.slug}`);
   for (const href of links) assert.ok(seoPages.some(page => page.path === href.split('#')[0]), `Missing destination: ${href}`);
 }
+
+// Navigation, guides, comparison and pricing.
+const { navLinks, sectionLinks } = load('src/data/nav.ts');
+for (const link of [...navLinks, ...sectionLinks]) assert.ok(seoPages.some(page => page.path === link.href), `Nav link without a page: ${link.href}`);
+const { guides } = load('src/data/guides.ts');
+assert.equal(new Set(guides.map(guide => guide.slug)).size, guides.length, 'Duplicate guide slug');
+for (const guide of guides) {
+  assert.match(guide.verifiedAt, /^\d{4}-\d{2}-\d{2}$/, `verifiedAt must be an ISO date: ${guide.slug}`);
+  assert.ok(guide.sources.length > 0 && guide.sources.every(source => /^https:\/\//.test(source.href) && !source.href.includes('utm_')), `Guide sources: ${guide.slug}`);
+  assert.ok(guide.sections.length >= 3, `Guide too thin: ${guide.slug}`);
+  for (const link of guide.next) assert.ok(seoPages.some(page => page.path === link.href.split('#')[0]), `Guide link without a page: ${link.href}`);
+  for (const section of guide.sections) for (const sample of section.code ?? []) assert.ok(!/sk-[A-Za-z0-9]{10,}|Bearer [A-Za-z0-9]{12,}/.test(sample.code), `Possible secret in ${guide.slug}`);
+}
+const { access, priceSummary } = load('src/data/comparison.ts');
+for (const entry of catalog) {
+  assert.ok(access[entry.slug], `Missing comparison access: ${entry.slug}`);
+  assert.ok(priceSummary(entry), `Missing price summary: ${entry.slug}`);
+  for (const meter of entry.meters ?? []) {
+    const text = specRows(entry).find(row => row.label === 'API pricing')?.value ?? '';
+    assert.ok(text.includes(`$${meter.price.toFixed(2)}`), `Meter price not in spec text: ${entry.slug} ${meter.label}`);
+  }
+  for (const plan of entry.plans ?? []) assert.ok(specRows(entry).some(row => row.value.includes(`${plan.name} $${plan.monthly}/month`)), `Plan missing from specs: ${plan.name}`);
+}
+const { tokenCost, meterCost } = load('src/lib/pricing.ts');
+const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} != ${b}`);
+const base = { requests: 1, inputTokens: 1_000_000, outputTokens: 1_000_000, cachedShare: 0, searches: 0, mode: 'standard' };
+const spark = catalog.find(entry => entry.slug === 'spark').api, ember = catalog.find(entry => entry.slug === 'ember').api;
+close(tokenCost(spark, base).total, spark.standard.input + spark.standard.output);
+close(tokenCost(spark, { ...base, mode: 'contributor' }).total, spark.contributor.input + spark.contributor.output);
+close(tokenCost(spark, { ...base, cachedShare: 1, outputTokens: 0 }).total, spark.standard.cachedInput);
+close(tokenCost(spark, { ...base, inputTokens: 0, outputTokens: 0, searches: 1000 }).total, 2.5);
+assert.ok(tokenCost(ember, base).longContext, 'Ember above 200K input uses long-context rates');
+assert.ok(!tokenCost(ember, { ...base, inputTokens: 200_000 }).longContext, 'Ember at exactly 200K stays on the base tier');
+const frames = catalog.find(entry => entry.slug === 'sam').meters.find(meter => meter.minimumPerRequest);
+assert.equal(meterCost(frames, 10, 2).billed, 100, 'SAM video minimum frames');
+const { updates } = load('src/data/security-updates.ts');
+const { updateDate } = load('src/lib/updates.ts');
+const times = updates.map(update => updateDate(update).getTime());
+assert.ok(times.every(Number.isFinite), 'Unparseable update date');
+assert.equal(JSON.stringify([...times].sort((a, b) => b - a)), JSON.stringify(times), 'Updates must be newest first');
+assert.equal(new Set(updates.map(update => update.id)).size, updates.length, 'Duplicate update id');
 console.log('Search and product relationship checks pass.');

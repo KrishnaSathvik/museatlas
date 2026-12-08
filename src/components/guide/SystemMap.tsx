@@ -1,22 +1,29 @@
-import { DiagramImage } from "./DiagramImage";
-const nodes = [
-  { id: "spark", label: "Spark", category: "Core AI", description: "Reasoning, complex work and permitted tool use.", x: 18, y: 19 },
-  { id: "glimmer", label: "Glimmer", category: "Core AI", description: "AI on your own hardware, with local files and tools.", x: 15, y: 48 },
-  { id: "code", label: "Code", category: "Software", description: "A workspace for changing software and checking the result.", x: 80, y: 22 },
-  { id: "image", label: "Image", category: "Media", description: "Generate images and refine them across edits.", x: 29, y: 79 },
-  { id: "voice", label: "Voice", category: "Media", description: "Turn recorded or streaming speech into text.", x: 58, y: 82 },
-  { id: "video", label: "Video", category: "Media preview", description: "Explore the announced video and audio direction.", x: 83, y: 64 },
-];
-/** Added after the diagram was drawn; listed so the overview stays complete until the diagram is redrawn. */
-const newer = [
-  { id: "wonder", label: "Wonder", description: "Meta’s most capable model, for long-horizon agent work." },
-  { id: "ember", label: "Ember", description: "The efficient model for sub-agents and high-volume tasks." },
-  { id: "spark-open", label: "Spark Open", description: "Spark’s open weights, for your own GPUs." },
-  { id: "charm", label: "Charm", description: "A pocket device for talking to your Muse." },
-];
+import Link from "next/link";
+import { catalogGroups, entriesInGroup } from "@/data/catalog";
+
+/** Short roles for the overview map; any entry without one falls back to its purpose line. */
+export const familyRoles: Record<string, string> = {
+  wonder: "Hardest, longest-running work",
+  spark: "Agentic and coding work at scale",
+  ember: "Sub-agents and high volume",
+  glimmer: "AI on your own hardware",
+  "spark-open": "Spark’s weights, for your GPUs",
+  image: "Generate and edit images",
+  voice: "Speech to text",
+  sam: "Find and track objects",
+  video: "Announced video and audio",
+  muse: "Your personal agent",
+  code: "Build and check software",
+  charm: "A pocket device for Muse",
+};
+
+/** The Muse family, drawn from the catalog so it never falls behind the product pages. */
 export function SystemMap() {
-  return <div className="family-overview">
-    <DiagramImage id="muse-family" alt="Muse connects Spark for reasoning, Glimmer for local AI, Code for software, Image for image creation, Voice for transcription and Video for media preview." />
-    <ul className="family-roles">{[...nodes, ...newer].map(n => <li key={n.id}><strong>{n.label}</strong><p>{n.description}</p></li>)}</ul>
+  return <div className="family-map" role="group" aria-label="The Muse family">
+    <div className="family-map-hub"><strong>Muse</strong><span>models, software and devices</span></div>
+    <div className="family-map-groups">{catalogGroups.map(group => <section key={group.id} className={`family-map-group group-${group.id}`}>
+      <h3>{group.title}</h3>
+      <ul>{entriesInGroup(group.id).map(entry => <li key={entry.slug}><Link href={`/explore/${entry.slug}`}><strong>{entry.shortName}</strong><span>{familyRoles[entry.slug] ?? entry.purpose}</span></Link></li>)}</ul>
+    </section>)}</div>
   </div>;
 }

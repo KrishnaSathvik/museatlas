@@ -27,6 +27,12 @@ export type ApiFacts = {
   endpoints: string;
 };
 
+/** A non-token price, e.g. $2.50 per 1,000 images. Drives the pricing calculator. */
+export type Meter = { label: string; unit: string; price: number; per: number; minimumPerRequest?: number };
+
+/** A subscription plan, e.g. a Muse Code tier. */
+export type Plan = { name: string; monthly: number; usage: string; adds?: string };
+
 export type MuseModel = {
   slug: string;
   name: string;
@@ -50,10 +56,13 @@ export type MuseModel = {
   useCases: string[];
   limitations: string[];
   api?: ApiFacts;
+  meters?: Meter[];
+  plans?: Plan[];
   specs: { label: string; value: string }[];
   sources: Source[];
 };
 
+export const WEB_SEARCH_PRICE_PER_1000 = 2.5;
 const WEB_SEARCH_NOTE = "Web search grounding is billed separately at $2.50 per 1,000 queries.";
 const PRICING: Source = { label: "API pricing and rate limits", href: "https://dev.meta.ai/docs/pricing-rate-limits" };
 const CHOOSE: Source = { label: "Choose a model (Meta)", href: "https://dev.meta.ai/docs/choose-a-model" };
@@ -347,6 +356,7 @@ export const models: MuseModel[] = [
       { label: "Muse Spark Open documentation", href: "https://dev.meta.ai/docs/muse-spark-open" },
       { label: "Muse Spark Open model card", href: "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B" },
       { label: "Muse Model License", href: "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/blob/main/LICENSE.md" },
+      { label: "Muse Spark Open cookbook (GitHub)", href: "https://github.com/meta-models/meta-oss-cookbook/tree/main/muse-spark" },
     ],
   },
   {
@@ -385,6 +395,7 @@ export const models: MuseModel[] = [
       "Output rights and data use depend on API terms",
       "Meta notes Muse Image is not currently available in India, including in Muse Code subscriptions.",
     ],
+    meters: [{ label: "Images", unit: "image", price: 0.01, per: 1 }],
     specs: [
       { label: "Model ID", value: "muse-image-1.0" },
       { label: "API pricing", value: "$0.01 per successfully generated and returned image, including built-in web and image search. Images removed by safety filtering are not billed." },
@@ -433,6 +444,7 @@ export const models: MuseModel[] = [
       "Turn-level timestamps, not word-level",
       "Separate from the voice conversations and expressive avatars in the Muse app, which have no developer API",
     ],
+    meters: [{ label: "Audio", unit: "hour", price: 0.18, per: 1 }],
     specs: [
       { label: "Model ID", value: "muse-voice-transcribe-1.0" },
       { label: "API pricing", value: "$0.18 per hour of processed audio; streaming and file transcription share the rate." },
@@ -479,6 +491,10 @@ export const models: MuseModel[] = [
       "One concept per request; send several requests to segment several object types.",
       "Returns boxes and masks — use a reasoning model for captions or answers about a scene.",
       "Each video request is billed for at least 50 frames.",
+    ],
+    meters: [
+      { label: "Images", unit: "image", price: 2.5, per: 1000 },
+      { label: "Video frames", unit: "frame", price: 0.2, per: 1000, minimumPerRequest: 50 },
     ],
     specs: [
       { label: "Model ID", value: "sam-3.1" },

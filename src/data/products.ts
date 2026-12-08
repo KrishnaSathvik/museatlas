@@ -1,4 +1,12 @@
-import type { MuseModel } from "./models";
+import type { MuseModel, Plan } from "./models";
+
+/** Muse Code subscription tiers; usage multiples are relative to Everyday Usage. */
+const codePlans: Plan[] = [
+  { name: "Everyday Usage", monthly: 5, usage: "base allowance" },
+  { name: "High Usage", monthly: 15, usage: "5× Everyday" },
+  { name: "Power Usage", monthly: 50, usage: "20× Everyday", adds: "Muse Wonder Full" },
+  { name: "Maximum Usage", monthly: 200, usage: "80× Everyday", adds: "Muse Wonder Full" },
+];
 
 export const additionalProducts: MuseModel[] = [
   {
@@ -12,7 +20,7 @@ export const additionalProducts: MuseModel[] = [
     specs:[
       {label:"Role",value:"Personal AI agent"},
       {label:"Where it is available",value:"US and Canada (September 2026), Singapore (October 27), Australia (November 17), UK (November 24) and the European Union (December 7, 2026). Meta’s UK and EU announcements specify users aged 18 and over."},
-      {label:"Apps and surfaces",value:"iOS, Android, the web at muse.ai and a Mac app; chat in WhatsApp, and Instagram DMs. Third-party reports add Apple Watch (November 9) and CarPlay (December 7). Meta says AI glasses support is coming."},
+      {label:"Apps and surfaces",value:"iOS, Android, the web at muse.ai and a Mac app; chat in WhatsApp, and Instagram DMs. Apple Watch and Wear OS companion apps arrived in November, and CarPlay on December 7. Meta says AI glasses support is coming."},
       {label:"Consumer pricing",value:"Free for most uses, with optional subscriptions for more usage. Consumer plans are separate from Muse Code subscriptions and metered API billing."},
       {label:"Models",value:"Powered by Muse Spark. Since November 6, specialized versions of Meta’s models trained using Muse Wonder are rolling out in Muse; Meta says Wonder itself will power more of Muse, starting with subscribers."},
       {label:"Voice and avatars",value:"Voice conversations with an expressive avatar began rolling out in the US on November 5, 2026, followed by Canada."},
@@ -31,13 +39,15 @@ export const additionalProducts: MuseModel[] = [
       {label:"Muse in Australia",href:"https://about.fb.com/news/2026/11/muse-is-now-available-in-australia/"},
       {label:"Muse in the UK",href:"https://about.fb.com/news/2026/11/introducing-muse-in-the-uk-a-personal-ai-agent-you-control/"},
       {label:"Muse in the EU",href:"https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/"},
-      {label:"Muse on Apple Watch (MacRumors)",href:"https://www.macrumors.com/guide/meta/"},
+      {label:"Muse from Meta on the App Store (Apple Watch companion app)",href:"https://apps.apple.com/us/app/muse-from-meta/id6760173601"},
+      {label:"Muse on Apple Watch and Wear OS (TechCrunch)",href:"https://techcrunch.com/2026/11/10/metas-ai-agent-muse-lands-on-apple-watch-and-wear-os"},
       {label:"Muse on CarPlay (MacRumors)",href:"https://macrumors.com/2026/12/07/meta-muse-carplay"},
     ],
   },
   {
     slug:"code",name:"Muse Code",shortName:"Code",kind:"hosted",group:"software",
     verifiedAt:"2026-12-08",
+    plans:codePlans,
     purpose:"Understand, change and check software in a development environment.",
     summary:"Muse Code is Meta’s terminal coding agent—a tool you run from a text-based command interface. It works with Muse Wonder, Spark and Ember: it can plan changes, edit repositories, run commands and validate results, with approvals and an OS sandbox enabled by default. Wonder Full, Meta’s highest-capability model, is available only here.",
     howItWorks:"The selected model provides the reasoning and coding capabilities. Muse Code supplies repository context, command execution, approvals, sub-agents and the surrounding development workflow. Subscriptions also include image generation and 3D asset creation within the same usage allowance.",
@@ -45,7 +55,7 @@ export const additionalProducts: MuseModel[] = [
     limitations:["Review generated changes and commands before consequential actions.","A successful tool run or test suite is not a guarantee of correctness.","Access to files and commands depends on the workspace configuration.","Subscriptions default to Contributor mode, which lets Meta train on your content in exchange for more usage; you can turn it off in settings.","Subscription benefits vary by region: Wonder and Wonder Full are unavailable in South Korea, and Muse Image in India."],
     specs:[
       {label:"Interface",value:"Terminal and CI development workflows"},
-      {label:"Code pricing",value:"Subscriptions: Everyday Usage $5/month, High Usage $15/month (5× Everyday), Power Usage $50/month (20×, adds Muse Wonder Full) and Maximum Usage $200/month (80×). Each has a five-hour and a weekly allowance. Alternatively, pay per token; additional API keys are always pay-as-you-go."},
+      {label:"Code pricing",value:`Subscriptions: ${codePlans.map(plan => `${plan.name} $${plan.monthly}/month (${plan.usage}${plan.adds ? `, adds ${plan.adds}` : ""})`).join(", ")}. Each has a five-hour and a weekly allowance. Alternatively, pay per token; additional API keys are always pay-as-you-go.`},
       {label:"Models",value:"Muse Ember, Spark, Wonder and Image on every plan; Muse Wonder Full on Power Usage and Maximum Usage"},
       {label:"Work context",value:"Repository, files and commands"},
       {label:"Controls",value:"Approvals and OS sandbox"},

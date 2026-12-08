@@ -114,7 +114,7 @@ export const updates: MuseUpdate[] = [
   },
   {
     id: "connect-2026",
-    date: "September 2026",
+    date: "September 23, 2026",
     title: "Meta Connect: Muse on glasses, Charm and expanded connectors",
     summary:
       "Meta announced Muse on AI glasses, Muse Charm, Muse email, expanded commerce and productivity connectors, and realtime voice directions.",

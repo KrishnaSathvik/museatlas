@@ -65,8 +65,8 @@
   {
     "slug": "local-code-review-with-glimmer",
     "path": "/examples/local-code-review-with-glimmer.png",
-    "source": "https://github.com/meta-models/meta-oss-cookbook/tree/main/agentic-fundamentals",
-    "recipe": "https://github.com/meta-models/meta-oss-cookbook/tree/main/agentic-fundamentals",
+    "source": "https://github.com/meta-models/meta-oss-cookbook/tree/main/muse-glimmer/agentic-fundamentals",
+    "recipe": "https://github.com/meta-models/meta-oss-cookbook/tree/main/muse-glimmer/agentic-fundamentals",
     "kind": "recipe-screenshot"
   }
 ]

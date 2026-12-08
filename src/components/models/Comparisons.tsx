@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
-import { getEntry, formatTokens } from "@/data/catalog";
+import { getEntry, formatTokens, formatRate as usd } from "@/data/catalog";
 import type { MuseModel, TokenPrice } from "@/data/models";
 
-const usd = (n: number) => `$${n < 0.01 ? n.toFixed(3) : n.toFixed(2)}`;
 const per = (p: TokenPrice) => `${usd(p.input)} in / ${usd(p.output)} out`;
 const spec = (entry: MuseModel, label: string) => entry.specs.find(row => row.label === label)?.value ?? "—";
 

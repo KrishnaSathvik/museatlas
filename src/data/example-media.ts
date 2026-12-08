@@ -57,8 +57,8 @@ export const exampleMedia: Record<string, ExampleMedia> = {
   },
   "local-code-review-with-glimmer": {
     "src": "/examples/local-code-review-with-glimmer.png",
-    "source": "https://github.com/meta-models/meta-oss-cookbook/tree/main/agentic-fundamentals",
-    "recipe": "https://github.com/meta-models/meta-oss-cookbook/tree/main/agentic-fundamentals",
+    "source": "https://github.com/meta-models/meta-oss-cookbook/tree/main/muse-glimmer/agentic-fundamentals",
+    "recipe": "https://github.com/meta-models/meta-oss-cookbook/tree/main/muse-glimmer/agentic-fundamentals",
     "caption": "Recipe page capture \u2014 Meta open-source cookbook"
   }
 };

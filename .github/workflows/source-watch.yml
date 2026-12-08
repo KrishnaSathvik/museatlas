@@ -1,0 +1,31 @@
+name: Source watch
+
+# Weekly: checks that every cited source URL still answers and lists records
+# whose facts have not been re-verified recently. A failed run means a cited
+# page moved or disappeared; the job summary lists what to re-check.
+on:
+  schedule:
+    - cron: "17 14 * * 1"
+  workflow_dispatch:
+    inputs:
+      stale_days:
+        description: Days before a record counts as stale
+        default: "45"
+
+permissions:
+  contents: read
+
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check:sources
+        env:
+          STALE_DAYS: ${{ inputs.stale_days || '45' }}

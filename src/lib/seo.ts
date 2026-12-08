@@ -1,6 +1,7 @@
 import { catalog } from "@/data/catalog";
 import { projects } from "@/data/projects";
 import { useCases } from "@/data/use-cases";
+import { guides } from "@/data/guides";
 
 export type SeoPage = {
   path: string;
@@ -35,6 +36,10 @@ export const seoPages: SeoPage[] = [
   { path: "/examples", title: "Meta Muse Examples: Workflows With Spark, Glimmer & Code", description: "Explore ten documented Muse workflows, including web development, local code review and computer use, with step-by-step explanations and architecture.", image: "/og/examples.jpg", imageAlt: "Muse Atlas: Examples — See real Muse workflows", imageWidth: 1200, imageHeight: 630 },
   { path: "/safety", title: "Meta Muse Safety: Privacy, Permissions & Security Controls", description: "Understand Muse’s isolated workspace, credential handling, approval controls and treatment of untrusted content, with clear explanations of remaining risks.", image: "/og/safety.jpg", imageAlt: "Muse Atlas: Safety — Understand privacy, permissions, and control", imageWidth: 1200, imageHeight: 630 },
   { path: "/updates", title: "Meta Muse Updates: Product Releases & Announcements", description: "Dated Meta Muse announcements from the Muse Spark launch to the December 2026 EU rollout: new models, open weights, devices, features and safety updates.", image: "/illustrations/product-muse.png", imageAlt: "Concept illustration of the Muse platform" },
+  { path: "/comparison", title: "Compare Meta Muse Models: Wonder, Spark, Ember & More", description: "Every Muse model, product and device side by side: what each is for, where you can use it, API and subscription prices, context windows and license terms.", image: "/og/explore.jpg", imageAlt: "Muse Atlas: Explore — See the Muse product family", imageWidth: 1200, imageHeight: 630 },
+  { path: "/pricing", title: "Meta Muse Pricing Calculator: API, Muse Code & App Costs", description: "Estimate monthly Meta Model API costs for Wonder, Spark, Ember, Image, Voice and SAM 3.1, and compare Muse Code subscriptions and consumer pricing.", image: "/og/explore.jpg", imageAlt: "Muse Atlas: Explore — See the Muse product family", imageWidth: 1200, imageHeight: 630 },
+  { path: "/guides", title: "Meta Muse Guides: Using Muse & Building With Model API", description: "Practical, sourced guides: getting started with the Muse app, your first Model API request, choosing a model, controlling costs, agent architecture and self-hosting.", image: "/og/how-it-works.jpg", imageAlt: "Muse Atlas: How It Works — How Muse understands, works, and checks results", imageWidth: 1200, imageHeight: 630 },
+  ...guides.map(guide => ({ path: `/guides/${guide.slug}`, title: guide.seoTitle, description: guide.seoDescription, image: "/og/how-it-works.jpg", imageAlt: "Muse Atlas: How It Works — How Muse understands, works, and checks results", imageWidth: 1200, imageHeight: 630 })),
   ...catalog.map(product => {
     const art = product.illustration === null ? null : product.illustration ?? `product-${product.slug}`;
     return {

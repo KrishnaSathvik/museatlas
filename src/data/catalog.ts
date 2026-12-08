@@ -21,7 +21,12 @@ export function entriesInGroup(group: CatalogGroup) {
 }
 
 const tokens = new Intl.NumberFormat("en-US");
-const usd = (value: number) => `$${value < 0.01 ? value.toFixed(3) : value.toFixed(2)}`;
+/** "$0.15", "$0.012", "$0.002": two decimals unless that would round the rate. */
+export function formatRate(value: number) {
+  const cents = value.toFixed(2);
+  return `$${Math.abs(Number(cents) - value) < 1e-9 ? cents : value.toFixed(3)}`;
+}
+const usd = formatRate;
 export const formatTokens = (value: number) => `${tokens.format(value)} tokens`;
 export function formatPrice(price: TokenPrice) {
   return `${usd(price.input)} input · ${usd(price.cachedInput)} cached input · ${usd(price.output)} output per million tokens`;
@@ -53,4 +58,9 @@ export function specRows(entry: MuseModel) {
   }
   if (entry.released) rows.push({ label: "Released", value: entry.released });
   return [...rows, ...entry.specs];
+}
+
+/** The earliest verification date across the catalog, so summary pages never overstate freshness. */
+export function oldestVerified() {
+  return catalog.map(entry => entry.verifiedAt).sort()[0];
 }
