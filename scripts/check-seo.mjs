@@ -1,9 +1,20 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { loader } from './load-ts.mjs';
 
 const root = process.cwd();
+
+function imageSize(file) {
+  const bytes = readFileSync(file);
+  if (bytes.readUInt32BE(0) === 0x89504e47) return [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
+  for (let i = 2; i < bytes.length;) {
+    const marker = bytes[i + 1], length = bytes.readUInt16BE(i + 2);
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) return [bytes.readUInt16BE(i + 7), bytes.readUInt16BE(i + 5)];
+    i += 2 + length;
+  }
+  throw new Error(`Unreadable image: ${file}`);
+}
 // Isolated environment cases: no production configuration or credentials are changed.
 
 const production = { NODE_ENV: 'production', NEXT_PUBLIC_SITE_URL: 'https://seo-fixture.invalid', VERCEL_ENV: 'production' };
@@ -17,7 +28,10 @@ for (const field of ['path', 'title', 'description']) {
 }
 for (const page of seoPages) {
   assert.ok(page.title && page.description);
-  assert.ok(existsSync(resolve(root, 'public', page.image.slice(1))), `Missing social image: ${page.path}`);
+  const imageFile = resolve(root, 'public', page.image.slice(1));
+  assert.ok(existsSync(imageFile), `Missing social image: ${page.path}`);
+  assert.ok(page.imageWidth && page.imageHeight, `Undeclared social image size: ${page.path}`);
+  assert.deepEqual(imageSize(imageFile), [page.imageWidth, page.imageHeight], `Wrong social image size: ${page.path}`);
   const meta = site.pageMetadata(page.path);
   assert.equal(meta.alternates.canonical, `https://seo-fixture.invalid${page.path}`);
   assert.equal(meta.openGraph.url, meta.alternates.canonical);

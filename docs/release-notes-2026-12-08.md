@@ -12,7 +12,8 @@
   footer lists every section plus the RSS feed.
 - URLs: model pages stay at `/explore/<slug>`. The plan's `/models`, `/compare` and
   `/resources` paths are existing permanent redirects, so the new pages use `/comparison`,
-  `/pricing` and `/guides`. `check:seo` fails if a redirect ever shadows a canonical page.
+  `/pricing` and `/guides`; `/compare` now redirects to `/comparison`. `check:seo` fails if a
+  redirect ever shadows a canonical page.
 - `/comparison`: every entry by purpose, access, price, context window and terms, plus
   the reasoning and open-weight comparisons.
 - `/pricing`: calculator for token models (Standard/Contributor, cached input, Ember's
