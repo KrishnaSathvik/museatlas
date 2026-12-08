@@ -19,7 +19,7 @@
 - `/pricing`: calculator for token models (Standard/Contributor, cached input, Ember's
   long-context tier, web search) and for per-image, per-hour and per-frame models;
   API price tables, Muse Code plans, consumer pricing.
-- `/updates/feed.xml`: RSS 2.0, linked from `/updates` with `<link rel="alternate">`.
+- The RSS feed added in this release was later removed; `/updates/feed.xml` redirects to `/updates`.
 
 ## C. Guides
 - `/guides` hub with one guide for Muse app users and five for developers: quickstart,

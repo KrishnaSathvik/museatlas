@@ -26,7 +26,7 @@ const conceptAliases: Record<string, string[]> = {
   "/how-it-works": ["how does muse work", "how muse works", "how does meta muse work", "architecture"],
   "/comparison": ["compare", "comparison", "compare models", "which model", "wonder vs spark", "spark vs ember", "model comparison"],
   "/guides": ["guides", "how to start", "get started", "getting started", "tutorial", "developers", "developer docs"],
-  "/updates": ["updates", "announcements", "rss", "feed", "news", "release tracker"],
+  "/updates": ["updates", "announcements", "news", "release tracker"],
 };
 const entries: Entry[] = [
   ...products.map(product => ({

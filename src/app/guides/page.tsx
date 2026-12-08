@@ -12,7 +12,7 @@ const tools = [
   { href: "/comparison", title: "Compare models", description: "Every model, product and device in one table." },
   { href: "/pricing", title: "Pricing calculator", description: "Estimate a monthly API bill and compare plans." },
   { href: "/how-it-works", title: "How Muse works", description: "Models, tools, context and approvals, step by step." },
-  { href: "/updates", title: "Updates and RSS", description: "Dated announcements, with a feed you can subscribe to." },
+  { href: "/updates", title: "Updates", description: "Dated Muse announcements, newest first, with links to the sources." },
 ];
 
 const officialDocs = [
