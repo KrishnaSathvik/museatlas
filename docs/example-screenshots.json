@@ -65,8 +65,43 @@
   {
     "slug": "local-code-review-with-glimmer",
     "path": "/examples/local-code-review-with-glimmer.png",
-    "source": "https://github.com/meta-models/meta-oss-cookbook/tree/main/agentic-fundamentals",
-    "recipe": "https://github.com/meta-models/meta-oss-cookbook/tree/main/agentic-fundamentals",
+    "source": "https://github.com/meta-models/meta-oss-cookbook/tree/main/muse-glimmer/agentic-fundamentals",
+    "recipe": "https://github.com/meta-models/meta-oss-cookbook/tree/main/muse-glimmer/agentic-fundamentals",
+    "kind": "recipe-screenshot"
+  },
+  {
+    "slug": "parallel-code-porting",
+    "path": "/examples/parallel-code-porting.png",
+    "source": "https://github.com/meta-models/meta-model-cookbook/blob/main/08_muse_ember/01_python_to_rust/README.md",
+    "recipe": "https://github.com/meta-models/meta-model-cookbook/tree/main/08_muse_ember/01_python_to_rust",
+    "kind": "recipe-screenshot"
+  },
+  {
+    "slug": "photo-library-subagents",
+    "path": "/examples/photo-library-subagents.jpg",
+    "source": "https://raw.githubusercontent.com/meta-models/meta-model-cookbook/main/08_muse_ember/02_organizing_images_with_subagents/assets/albums_after.jpg",
+    "recipe": "https://github.com/meta-models/meta-model-cookbook/tree/main/08_muse_ember/02_organizing_images_with_subagents",
+    "kind": "example-screenshot"
+  },
+  {
+    "slug": "video-sticker-pack",
+    "path": "/examples/video-sticker-pack.png",
+    "source": "https://raw.githubusercontent.com/meta-models/meta-model-cookbook/main/07_sam/02_video_to_sticker_pack/assets/00_video_to_sticker_pack.png",
+    "recipe": "https://github.com/meta-models/meta-model-cookbook/tree/main/07_sam/02_video_to_sticker_pack",
+    "kind": "example-screenshot"
+  },
+  {
+    "slug": "speaker-captions",
+    "path": "/examples/speaker-captions.png",
+    "source": "https://raw.githubusercontent.com/meta-models/meta-model-cookbook/main/07_sam/03_headlocked_speech_bubble_captions/assets/00_headlocked_captions.png",
+    "recipe": "https://github.com/meta-models/meta-model-cookbook/tree/main/07_sam/03_headlocked_speech_bubble_captions",
+    "kind": "example-screenshot"
+  },
+  {
+    "slug": "spark-open-on-mac",
+    "path": "/examples/spark-open-on-mac.png",
+    "source": "https://github.com/meta-models/meta-oss-cookbook/blob/main/muse-spark/recipes/muse-spark-open-mac/README.md",
+    "recipe": "https://github.com/meta-models/meta-oss-cookbook/tree/main/muse-spark/recipes/muse-spark-open-mac",
     "kind": "recipe-screenshot"
   }
 ]

@@ -25,6 +25,10 @@ export type MuseProject = {
   sourceHref?: string;
   sourceLabel?: string;
   limitations: string[];
+  /** null until the editorial illustration exists; pages fall back to the recipe screenshot. */
+  illustration?: null;
+  /** null until the architecture diagram exists; pages fall back to a text flow. */
+  diagram?: null;
 };
 
 export const badgeLabels: Record<ProjectBadge, string> = {
@@ -94,13 +98,13 @@ export const projects: MuseProject[] = [
     slug: "multi-agent-product-studio",
     title: "Multi-Agent Product Studio",
     summary:
-      "Product, frontend, backend and writing roles coordinate on a software project.",
+      "A four-role Hermes team turns a one-line idea into a working app and launch package, coordinating on a shared Kanban board.",
     whatItDoes:
-      "Splits work across specialized agents, keeps changes isolated where possible, then reviews and combines results.",
+      "A product manager writes the brief and a runbook, then splits the work into Kanban tasks for a backend engineer, a frontend engineer and a technical writer. Every cross-role decision is a comment on a task, and the product manager settles questions and judges the result against the brief.",
     whyUseful:
       "Shows Muse as a coordination problem across roles, not a single chat turn.",
-    architecture: "Coordinator → specialized workers → review → merge",
-    stack: ["Muse Spark", "Isolated workspaces", "Git"],
+    architecture: "Product manager writes the brief → tasks on a shared Kanban board → backend, frontend and writer work them → product manager judges the result",
+    stack: ["Muse Spark", "Hermes", "Kanban board"],
     process: [
       "Define brief",
       "Plan work",
@@ -113,23 +117,23 @@ export const projects: MuseProject[] = [
     badges: ["official-meta", "open-source"],
     sourceHref: "https://github.com/meta-models/meta-model-cookbook/tree/main/03_use_cases/08_multi_agent_orchestration",
     sourceLabel: "Meta Model API examples",
-    limitations: ["Coordination overhead", "Merges still need careful review"],
+    limitations: ["Coordination overhead", "The product manager is the only arbiter, so its judgement shapes the result"],
   },
   {
     slug: "github-automation",
     title: "GitHub Automation",
-    summary: "Triages issues, reviews pull requests and proposes fixes.",
+    summary: "A GitHub bot that triages issues, reviews pull requests and, when a maintainer asks, opens a fix for human review.",
     whatItDoes:
-      "Responds to repository events by classifying work, reviewing changes and suggesting patches under approval controls.",
-    whyUseful: "Turns ongoing development operations into a continuous agent workflow.",
-    architecture: "Repository event → triage → review → patch → validate",
-    stack: ["Muse Spark", "GitHub", "Muse Code patterns"],
+      "GitHub Actions workflows hand each repository event to an OpenCode agent running on Muse Spark. It labels issues and asks for reproductions, reviews changed files against the style guide, answers questions with citations, and on a maintainer's request writes a fix with a test and opens a pull request.",
+    whyUseful: "Shows a repository agent built from standard parts — GitHub Actions, OpenCode and Muse Spark — with human gates on every write.",
+    architecture: "GitHub event → GitHub Actions → OpenCode agent on Muse Spark → triage, review or fix → pull request a person merges",
+    stack: ["Muse Spark", "OpenCode", "GitHub Actions"],
     process: ["Receive event", "Triage", "Review", "Propose fix", "Validate"],
     category: ["software-development", "automation"],
     badges: ["official-meta", "open-source"],
     sourceHref: "https://github.com/meta-models/meta-model-cookbook/tree/main/03_use_cases/11_github_repo_agent",
     sourceLabel: "Meta Model API examples",
-    limitations: ["Needs tight permission scopes", "Review quality varies by task"],
+    limitations: ["Needs least-privilege tokens; the recipe never closes issues and a person merges every fix", "Review quality varies by task"],
   },
   {
     slug: "computer-use-on-linux",
@@ -164,7 +168,7 @@ export const projects: MuseProject[] = [
     process: ["Reason", "Read files", "Review", "Write report"],
     category: ["local-ai", "software-development"],
     badges: ["official-meta", "open-source"],
-    sourceHref: "https://github.com/meta-models/meta-oss-cookbook/tree/main/agentic-fundamentals",
+    sourceHref: "https://github.com/meta-models/meta-oss-cookbook/tree/main/muse-glimmer/agentic-fundamentals",
     sourceLabel: "Meta open-source examples",
     limitations: ["Hardware dependent", "Weaker than Spark on difficult tasks"],
   },
@@ -232,6 +236,115 @@ export const projects: MuseProject[] = [
     sourceHref: "https://github.com/meta-models/meta-model-cookbook/tree/main/06_muse_voice/02_voice_chess_cua",
     sourceLabel: "Meta Model API examples",
     limitations: ["Only supported command patterns are accepted; other transcripts are rejected", "Accepted commands act automatically without a separate confirmation prompt"],
+  },
+  {
+    slug: "parallel-code-porting",
+    title: "Porting Code with Wonder and Ember",
+    summary:
+      "Muse Wonder plans and checks the work while Muse Ember workers port 16 Pygments lexers from Python to Rust in parallel.",
+    whatItDoes:
+      "Wonder briefs a worker to build a checker that compares Python and Rust token streams, writes the plan and handoffs, then starts 16 Ember porters, one language each in its own worktree. A merge worker combines the ports and Wonder runs the benchmarks.",
+    whyUseful:
+      "Shows the split Meta recommends: the larger model makes the few decisions that need judgment, and the cheaper model does the bounded, repeated coding. In Meta’s recorded run every port matched the Python reference on 62 held-out files.",
+    architecture: "Wonder plans → Ember builds the checker → 16 Ember porters in worktrees → merge → Wonder checks and benchmarks",
+    stack: ["Muse Wonder", "Muse Ember", "Muse Code", "Git worktrees", "Rust"],
+    process: ["Build the checker", "Map the code", "Plan and hand off", "Port in parallel", "Merge", "Score held-out files"],
+    category: ["software-development", "multi-agent"],
+    badges: ["official-meta", "open-source"],
+    sourceHref: "https://github.com/meta-models/meta-model-cookbook/tree/main/08_muse_ember/01_python_to_rust",
+    sourceLabel: "Meta Model API examples",
+    limitations: [
+      "Works when tasks split by file and a reference implementation exists to compare against; use one agent when tasks share files",
+      "Runs unattended, so Meta recommends a disposable sample project",
+      "Models are non-deterministic; Meta’s figures come from its own runs",
+    ],
+  },
+  {
+    slug: "photo-library-subagents",
+    title: "Sorting a Photo Library with Subagents",
+    summary:
+      "One prompt in Muse Code: Muse Wonder writes a photo pipeline and 16 Muse Ember subagents caption, rename and sort 10,000 photos.",
+    whatItDoes:
+      "Wonder captions a small sample to choose the albums, writes one pipeline script, splits the photos into 16 shards and spawns 16 Ember subagents. Each runs the script, which sends 8 photos per Ember request at 512 px with minimal reasoning effort.",
+    whyUseful:
+      "The settings in the prompt matter for cost. In Meta’s runs, batching photos cut 11,477 requests to 1,269 and output tokens from 4.99 million to 0.47 million. Every photo was filed, and about 86% landed in the album the dataset’s own labels suggest.",
+    architecture: "Wonder samples and writes the pipeline → 16 Ember subagents run it on their shards → Wonder checks and reports",
+    stack: ["Muse Wonder", "Muse Ember", "Muse Code", "Python", "Vision"],
+    process: ["Sample photos", "Choose albums", "Write the pipeline", "Fan out to 16 workers", "Caption and file", "Check and report"],
+    category: ["images", "multi-agent", "automation"],
+    badges: ["official-meta", "open-source"],
+    sourceHref: "https://github.com/meta-models/meta-model-cookbook/tree/main/08_muse_ember/02_organizing_images_with_subagents",
+    sourceLabel: "Meta Model API examples",
+    limitations: [
+      "The recipe auto-approves the agents’ shell commands and lets them read the API key, so use a key you can share and run it only in the recipe’s folder",
+      "Album names and file layout change from run to run",
+      "A key with a low rate limit can hit 429 errors; ask for fewer subagents",
+    ],
+  },
+  {
+    slug: "video-sticker-pack",
+    title: "Animated Stickers from a Video",
+    summary:
+      "SAM 3.1 tracks a named animal through a video, and the recipe turns the cutout into three transparent animated stickers.",
+    whatItDoes:
+      "Uploads a video with a noun such as dog or cat, parses the streamed masks, keeps the longest-lived track, removes the background frame by frame and exports 512 × 512 animated WebP stickers with a tray icon and a pack manifest.",
+    whyUseful:
+      "SAM supplies the object identity across frames and the pixel masks; everything after that is ordinary image processing with no other model call. Saved responses can be replayed while you adjust the output.",
+    architecture: "Video + noun → SAM 3.1 tracks and masks → longest track → cutout → three animated stickers",
+    stack: ["SAM 3.1", "@meta-sam/parser", "FFmpeg", "Python"],
+    process: ["Prepare the video", "Request the object", "Pick the longest track", "Cut out each frame", "Choose three moments", "Export the pack"],
+    category: ["images"],
+    badges: ["official-meta", "open-source"],
+    sourceHref: "https://github.com/meta-models/meta-model-cookbook/tree/main/07_sam/02_video_to_sticker_pack",
+    sourceLabel: "Meta Model API examples",
+    limitations: [
+      "When several matching animals appear, it picks the one present in the most frames unless you pass a track ID",
+      "Videos are uploaded and processed as files, not analysed live",
+    ],
+  },
+  {
+    slug: "speaker-captions",
+    title: "Speech-Bubble Captions for Each Speaker",
+    summary:
+      "Muse Voice separates who spoke when, SAM 3.1 tracks the people, and the app places each caption beside the right speaker.",
+    whatItDoes:
+      "Runs Muse Voice diarization and a SAM request for people in parallel on an uploaded video. You listen to each voice sample and pick the matching person, preview speech bubbles that avoid covering anyone, then render an MP4 with the original audio.",
+    whyUseful:
+      "Combines two Meta Model API services on one key: one answers who is speaking, the other where that person is in each frame.",
+    architecture: "Upload → Muse Voice diarization ∥ SAM 3.1 people tracks → you match voices to people → captioned MP4",
+    stack: ["Muse Voice Transcribe", "SAM 3.1", "React", "FFmpeg"],
+    process: ["Upload a video", "Transcribe and track", "Match voices to people", "Preview captions", "Render the video"],
+    category: ["voice", "images"],
+    badges: ["official-meta", "open-source"],
+    sourceHref: "https://github.com/meta-models/meta-model-cookbook/tree/main/07_sam/03_headlocked_speech_bubble_captions",
+    sourceLabel: "Meta Model API examples",
+    limitations: [
+      "A person matches each voice to a speaker; the app does not decide it alone",
+      "Works on uploaded files, not live video",
+      "The render is at the analysis size, 960 pixels on the longest edge by default",
+    ],
+  },
+  {
+    slug: "spark-open-on-mac",
+    title: "Running Spark Open on Mac Studios",
+    summary:
+      "Serves the open-weight Muse Spark Open across two or four Thunderbolt-linked Mac Studios with an OpenAI-compatible API.",
+    whatItDoes:
+      "mlx.launch starts the same mlx-lm server on every Mac over SSH. Each Mac loads its share of the NVFP4 checkpoint, and the Macs exchange intermediate results over RDMA on Thunderbolt 5.",
+    whyUseful:
+      "A documented path to self-hosting Spark Open without data-center GPUs, for teams that want the weights on hardware they control.",
+    architecture: "Primary Mac → mlx.launch over SSH → each Mac loads a share → RDMA over Thunderbolt 5 → API on port 8080",
+    stack: ["Muse Spark Open", "mlx-lm", "MLX", "Thunderbolt 5"],
+    process: ["Link the Macs", "Install mlx-lm", "Write the hostfile", "Start the server", "Send a test prompt"],
+    category: ["local-ai"],
+    badges: ["official-meta", "open-source"],
+    sourceHref: "https://github.com/meta-models/meta-oss-cookbook/tree/main/muse-spark/recipes/muse-spark-open-mac",
+    sourceLabel: "Meta open-source cookbook",
+    limitations: [
+      "Needs two Mac Studios with M5 Ultra and 512 GB each, or four with 256 GB each, on macOS 26.2 or later",
+      "Every pair of Macs needs a direct Thunderbolt 5 link, and each Mac stores the full checkpoint",
+      "Meta estimates about four hours to complete",
+    ],
   },
 ];
 

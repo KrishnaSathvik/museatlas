@@ -15,3 +15,14 @@ All 29 assets were generated with the built-in ChatGPT image tool, visually revi
 The family map, shared hosted/local architecture and ten example architectures are generated diagram images under public/diagrams; their generation records are in generated-diagrams.json. Captions, technologies and product-role descriptions remain accessible HTML. Sources render inline. All walkthroughs are illustrative rather than live model calls.
 
 The expanded-content browser review covers 25 routes at desktop and phone sizes, image decoding, overflow, all walkthrough steps, inline safety and sources, authentic example thumbnails and gallery filtering. Review screenshots and results are saved under output/review/expanded.
+
+## December 2026 additions
+
+All 20 assets requested in `art-requests.md` were generated and saved:
+- 15 new: five model illustrations, plus an illustration and a diagram for each of the five new examples
+- 5 replacements
+
+The fallbacks remain for future additions:
+- A project with `illustration: null` shows its recipe screenshot.
+- A project with `diagram: null` shows a text flow.
+- A model with `illustration: null` shows a fact panel.

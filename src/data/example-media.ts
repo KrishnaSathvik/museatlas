@@ -57,8 +57,38 @@ export const exampleMedia: Record<string, ExampleMedia> = {
   },
   "local-code-review-with-glimmer": {
     "src": "/examples/local-code-review-with-glimmer.png",
-    "source": "https://github.com/meta-models/meta-oss-cookbook/tree/main/agentic-fundamentals",
-    "recipe": "https://github.com/meta-models/meta-oss-cookbook/tree/main/agentic-fundamentals",
+    "source": "https://github.com/meta-models/meta-oss-cookbook/tree/main/muse-glimmer/agentic-fundamentals",
+    "recipe": "https://github.com/meta-models/meta-oss-cookbook/tree/main/muse-glimmer/agentic-fundamentals",
     "caption": "Recipe page capture \u2014 Meta open-source cookbook"
+  },
+  "parallel-code-porting": {
+    "src": "/examples/parallel-code-porting.png",
+    "source": "https://github.com/meta-models/meta-model-cookbook/blob/main/08_muse_ember/01_python_to_rust/README.md",
+    "recipe": "https://github.com/meta-models/meta-model-cookbook/tree/main/08_muse_ember/01_python_to_rust",
+    "caption": "Recipe page capture — Meta Model API cookbook"
+  },
+  "photo-library-subagents": {
+    "src": "/examples/photo-library-subagents.jpg",
+    "source": "https://raw.githubusercontent.com/meta-models/meta-model-cookbook/main/08_muse_ember/02_organizing_images_with_subagents/assets/albums_after.jpg",
+    "recipe": "https://github.com/meta-models/meta-model-cookbook/tree/main/08_muse_ember/02_organizing_images_with_subagents",
+    "caption": "Example screenshot — Meta Model API cookbook"
+  },
+  "video-sticker-pack": {
+    "src": "/examples/video-sticker-pack.png",
+    "source": "https://raw.githubusercontent.com/meta-models/meta-model-cookbook/main/07_sam/02_video_to_sticker_pack/assets/00_video_to_sticker_pack.png",
+    "recipe": "https://github.com/meta-models/meta-model-cookbook/tree/main/07_sam/02_video_to_sticker_pack",
+    "caption": "Example screenshot — Meta Model API cookbook"
+  },
+  "speaker-captions": {
+    "src": "/examples/speaker-captions.png",
+    "source": "https://raw.githubusercontent.com/meta-models/meta-model-cookbook/main/07_sam/03_headlocked_speech_bubble_captions/assets/00_headlocked_captions.png",
+    "recipe": "https://github.com/meta-models/meta-model-cookbook/tree/main/07_sam/03_headlocked_speech_bubble_captions",
+    "caption": "Example screenshot — Meta Model API cookbook"
+  },
+  "spark-open-on-mac": {
+    "src": "/examples/spark-open-on-mac.png",
+    "source": "https://github.com/meta-models/meta-oss-cookbook/blob/main/muse-spark/recipes/muse-spark-open-mac/README.md",
+    "recipe": "https://github.com/meta-models/meta-oss-cookbook/tree/main/muse-spark/recipes/muse-spark-open-mac",
+    "caption": "Recipe page capture — Meta open-source cookbook"
   }
 };

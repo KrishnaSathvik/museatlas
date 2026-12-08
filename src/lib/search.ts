@@ -1,25 +1,38 @@
-import { models } from "@/data/models";
-import { additionalProducts } from "@/data/products";
+import { catalog, specRows } from "@/data/catalog";
 import { projects } from "@/data/projects";
 import { useCases } from "@/data/use-cases";
 import { useCaseStories } from "@/data/scenarios";
 import { updates, securityAreas } from "@/data/security-updates";
-import { navLinks } from "@/data/nav";
+import { sectionLinks } from "@/data/nav";
+import { guides } from "@/data/guides";
+import { priceSummary } from "@/data/comparison";
 
 export type SearchResult = { group: string; href: string; label: string; hint: string };
 type Entry = SearchResult & { aliases: string[]; content: string; pricing?: boolean };
-const products = [...models, ...additionalProducts];
+const products = catalog;
+const productAliases: Record<string, string[]> = {
+  voice: ["voice transcribe", "muse voice transcribe"],
+  wonder: ["wonder full", "muse wonder full", "most capable model"],
+  ember: ["cheapest model", "smallest model"],
+  "spark-open": ["open weights", "self host", "self hosted", "816b"],
+  sam: ["segment anything", "segmentation", "sam 3", "sam-3.1"],
+  charm: ["muse charm", "device", "hardware"],
+  muse: ["spaces", "voice mode", "avatar", "availability", "eu", "uk", "countries"],
+};
 const conceptAliases: Record<string, string[]> = {
   "/": ["what is muse", "what is meta muse", "muse atlas", "muse explained", "overview"],
   "/use-cases": ["what can muse do", "what can meta muse do", "what can it do", "muse capabilities", "use cases"],
   "/safety": ["privacy", "safety", "security", "is muse safe", "is meta muse safe"],
   "/how-it-works": ["how does muse work", "how muse works", "how does meta muse work", "architecture"],
+  "/comparison": ["compare", "comparison", "compare models", "which model", "wonder vs spark", "spark vs ember", "model comparison"],
+  "/guides": ["guides", "how to start", "get started", "getting started", "tutorial", "developers", "developer docs"],
+  "/updates": ["updates", "announcements", "rss", "feed", "news", "release tracker"],
 };
 const entries: Entry[] = [
   ...products.map(product => ({
     group: "Products", href: `/explore/${product.slug}`, label: product.name, hint: product.purpose,
-    aliases: [product.slug, product.name, `meta ${product.name}`, ...(product.slug === "voice" ? ["voice transcribe", "muse voice transcribe"] : [])],
-    content: [product.summary, product.howItWorks, ...product.capabilities, ...product.limitations, ...product.specs.map(spec => `${spec.label} ${spec.value}`)].join(" "),
+    aliases: [product.slug, product.name, `meta ${product.name}`, ...(product.api?.modelIds ?? []), ...(productAliases[product.slug] ?? [])],
+    content: [product.summary, product.howItWorks, ...product.capabilities, ...product.limitations, ...specRows(product).map(spec => `${spec.label} ${spec.value}`)].join(" "),
   })),
   ...useCases.map(useCase => ({
     group: "Use cases", href: `/use-cases/${useCase.id}`, label: useCase.title, hint: useCase.summary,
@@ -30,7 +43,18 @@ const entries: Entry[] = [
     group: "Examples", href: `/examples/${project.slug}`, label: project.title, hint: project.summary,
     aliases: [], content: [project.whatItDoes, project.whyUseful, ...project.stack, ...project.process, ...project.limitations].join(" "),
   })),
-  ...navLinks.map(link => ({
+  ...guides.map(guide => ({
+    group: "Guides", href: `/guides/${guide.slug}`, label: guide.title, hint: guide.summary,
+    aliases: guide.slug === "quickstart" ? ["api key", "first request", "quickstart", "curl", "python", "typescript", "openai sdk"]
+      : guide.slug === "using-muse" ? ["how to use muse", "download muse", "muse app"]
+      : guide.slug === "self-host-open-weights" ? ["self hosting", "gpu", "hardware", "run locally"]
+      : guide.slug === "control-costs" ? ["reduce costs", "save money", "caching", "contributor mode"]
+      : guide.slug === "agent-architecture" ? ["sub agents", "subagents", "planner", "multi agent architecture"]
+      : ["choose a model", "which model should i use"],
+    content: guide.sections.flatMap(section => [section.heading, ...(section.paragraphs ?? []), ...(section.list ?? [])]).join(" "),
+  })),
+  { group: "Tools", href: "/pricing", label: "Pricing calculator", hint: "Estimate API costs and compare Muse Code plans and consumer pricing.", aliases: ["pricing", "prices", "price", "cost", "costs", "pricing calculator", "cost calculator", "api pricing", "calculator", "how much does it cost"], content: "pricing calculator estimate monthly bill tokens subscriptions plans", pricing: true },
+  ...sectionLinks.map(link => ({
     group: "Concepts", href: link.href, label: link.label,
     hint: link.href === "/safety" ? "Privacy, connected accounts, approvals and security boundaries." : "Explore this section of the guide.",
     aliases: conceptAliases[link.href] ?? [], content: conceptAliases[link.href]?.join(" ") ?? link.label,
@@ -45,20 +69,19 @@ const entries: Entry[] = [
   { group: "Products", href: "/explore/muse", label: "Muse goals, memory and Artifacts", hint: "Background tasks, editable memory, activity history and interactive results.", aliases: ["memory", "artifacts", "background goals", "activity history"], content: "consumer goals background memory artifacts" },
   { group: "Concepts", href: "/how-it-works#architecture", label: "Architecture, context and planning", hint: "How the model, tools and controls fit together.", aliases: ["context", "planning"], content: "Models tools software context memory architecture" },
   ...updates.map(update => ({ group: "Updates", href: `/updates#${update.id}`, label: update.title, hint: update.date, aliases: [], content: update.summary })),
-  { group: "Concepts", href: "/updates", label: "What’s new", hint: "Dated product announcements.", aliases: ["updates", "announcements"], content: "releases" },
   ...products.flatMap(product => {
-    const price = product.specs.find(spec => /pric(e|ing)|cost/i.test(spec.label));
+    const price = specRows(product).find(spec => /pric(e|ing)|cost/i.test(spec.label));
     const aliases = [product.slug, product.name, `meta ${product.name}`].flatMap(name => ["pricing", "price", "cost", "free"].map(term => `${name} ${term}`).concat([`how much does ${name} cost`, `is ${name} free`]));
     return [{
-      group: price ? "Product specifications" : "Official resources",
-      href: price ? `/explore/${product.slug}#specifications` : "/#sources",
-      label: price ? `${product.name} pricing` : `${product.name}: check pricing and access`,
-      hint: price ? price.value : "Current pricing is not established here. Open Official Meta resources in the footer.",
-      aliases: [...aliases, ...(product.slug === "muse" ? ["pricing", "price", "cost", "free", "is it free"] : [])],
+      group: "Product specifications",
+      href: price ? `/explore/${product.slug}#specifications` : "/pricing",
+      label: `${product.name} pricing`,
+      hint: price ? price.value : priceSummary(product),
+      aliases: [...aliases, ...(product.slug === "muse" ? ["free", "is it free"] : [])],
       content: `${product.name} ${product.slug} pricing price cost free`, pricing: true,
     }];
   }),
-  { group: "Official resources", href: "/#sources", label: "Official resources — access and setup", hint: "Use the footer's official product pages and developer docs to check access, pricing or installation.", aliases: ["official resources", "sources", "how to start", "get started", "install", "installation", "free", "is it free"], content: "setup download account pricing", pricing: true },
+  { group: "Official resources", href: "/guides#official", label: "Official resources — access and setup", hint: "Meta’s product pages and developer documentation for access, pricing and installation.", aliases: ["official resources", "sources", "official docs", "install", "installation", "free", "is it free"], content: "setup download account pricing", pricing: true },
 ];
 
 function normalize(value: string) {

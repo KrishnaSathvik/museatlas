@@ -47,17 +47,37 @@ Run `npm run check:seo` to verify metadata, images, structured data, redirects, 
 
 | Page | Purpose |
 |---|---|
-| Overview | What Muse is and why it matters |
-| Explore | Muse, Spark, Glimmer, Code, Image, Voice, Video |
-| How It Works | Architecture, tools, memory, computer use |
-| Use Cases | What Muse can be used for |
-| Examples | Documented implementations and workflows |
+| Overview (`/`) | What Muse is, the family, latest updates |
+| Models (`/explore`, `/explore/<slug>`) | Every model, product and device, one page each |
+| Compare (`/comparison`) | Purpose, access, price, context and terms side by side |
+| Pricing (`/pricing`) | Cost calculator, API prices, Muse Code plans, consumer pricing |
+| Guides (`/guides`, `/guides/<slug>`) | Using Muse, first API request, choosing a model, costs, agent architecture, self-hosting |
+| How it works | Architecture, tools, memory, computer use |
+| Use cases / Examples | Tasks and documented workflows |
+| Updates (`/updates`, `/updates/feed.xml`) | Dated announcements, with an RSS feed |
 | Safety | Permissions, environments, privacy, risks |
-| Updates | Releases and announcements |
+
+Model pages stay at `/explore/<slug>`; `/models/*`, `/compare`, `/resources`, `/hardware` and `/security` remain permanent redirects, so no new page reuses those paths.
 
 ## Content
 
-Structured content lives in `src/data/`. Primary sources are accessible only through the shared footer and in `docs/research/SOURCES.md`.
+Facts live in typed records under `src/data/`:
+
+- `models.ts`, `products.ts` — one record per model, product or device, with structured API facts (IDs, context, token prices), meters (per-image, per-hour, per-frame prices), plans, sources and a `verifiedAt` date. `catalog.ts` combines them; pages, search, comparison tables and the calculator all read from it, so a price changes in one place.
+- `guides.ts` — guide content, which pulls prices and specs from the catalog rather than restating them.
+- `security-updates.ts` — the Updates timeline and RSS feed, newest first.
+
+`docs/research/SOURCES.md` describes the sourcing rules.
+
+## Checks and monitoring
+
+| Command | What it checks |
+|---|---|
+| `npm run check:seo` | Page count, unique metadata, social images, schema, redirects, indexing rules |
+| `npm run check:user-flow` | Search results, catalog integrity, guide sources and links, pricing math, update ordering |
+| `npm run check:sources` | Every cited URL still answers; records not re-verified in 45 days (`STALE_DAYS`) |
+
+GitHub Actions run the first two plus a build on every pull request (`.github/workflows/ci.yml`) and the source watch every Monday (`.github/workflows/source-watch.yml`). Behind an HTTPS proxy, run `check:sources` with `NODE_USE_ENV_PROXY=1`.
 
 ## Stack
 
