@@ -43,6 +43,11 @@ const expectations = [
   ['code pricing', '/explore/code#specifications'], ['image pricing', '/explore/image#specifications'],
   ['small business', '/use-cases/business-workflows'], ['artifacts', '/explore/muse'], ['memory', '/explore/muse'],
   ['tokens', '/explore/spark'], ['spar', '/explore/spark'], ['priv', '/safety'], ['   PRIVACY  ', '/safety'],
+  ['wonder', '/explore/wonder'], ['wonder full', '/explore/wonder'], ['muse-wonder-1.0', '/explore/wonder'],
+  ['ember', '/explore/ember'], ['ember pricing', '/explore/ember#specifications'], ['wonder pricing', '/explore/wonder#specifications'],
+  ['spark open', '/explore/spark-open'], ['open weights', '/explore/spark-open'], ['segment anything', '/explore/sam'],
+  ['sam-3.1', '/explore/sam'], ['charm', '/explore/charm'], ['charm price', '/explore/charm#specifications'],
+  ['spaces', '/explore/muse'], ['muse ember', '/explore/ember'],
 ];
 for (const [query, expected] of expectations) {
   const hits = searchGuide(query);
@@ -53,6 +58,9 @@ for (const [query, expected] of expectations) {
 }
 assert.ok(!searchGuide('spark pricing')[0].hint.includes('transcription'));
 assert.ok(searchGuide('code pricing')[0].hint.includes('$5/month'));
+assert.ok(searchGuide('code pricing')[0].hint.includes('$200/month'));
+assert.ok(searchGuide('wonder pricing')[0].hint.includes('$4.00 input'));
+assert.ok(searchGuide('ember pricing')[0].hint.includes('above that'));
 assert.equal(searchGuide('zzzz-no-matches-12345').length, 0);
 assert.deepEqual(searchGuide('  '), searchGuide(''));
 assert.ok(searchGuide('free').every(hit => hit.href === '/#sources' || hit.group === 'Product specifications'));
@@ -65,7 +73,23 @@ assert.deepEqual(Array.from(productGuide.code.examples), ['parallel-worktrees', 
 for (const slug of productGuide.code.examples) {
   assert.ok(projects.find(project => project.slug === slug).stack.some(tool => tool.startsWith('Muse Code')));
 }
+const { catalog, specRows } = load('src/data/catalog.ts');
+assert.equal(catalog.length, models.length + additionalProducts.length);
+assert.equal(new Set(catalog.map(entry => entry.slug)).size, catalog.length, 'Duplicate catalog slug');
+for (const entry of catalog) {
+  assert.match(entry.verifiedAt, /^\d{4}-\d{2}-\d{2}$/, `verifiedAt must be an ISO date: ${entry.slug}`);
+  assert.ok(entry.sources.length > 0 && entry.sources.every(source => /^https:\/\//.test(source.href)), `Sources required: ${entry.slug}`);
+  assert.ok(entry.sources.every(source => !source.href.includes('utm_')), `Tracking parameter in source: ${entry.slug}`);
+  const labels = specRows(entry).map(row => row.label);
+  assert.equal(new Set(labels).size, labels.length, `Duplicate spec label: ${entry.slug}`);
+  assert.ok(specRows(entry).every(row => row.value && !/checked [A-Z]/.test(row.label)), `Per-row check dates belong in verifiedAt: ${entry.slug}`);
+  if (entry.illustration !== null) assert.ok(existsSync(resolve(root, 'public/illustrations', `${entry.illustration ?? `product-${entry.slug}`}.png`)), `Missing illustration: ${entry.slug}`);
+}
+const { productStories } = load('src/data/product-stories.ts');
 for (const product of [...models, ...additionalProducts]) {
+  const story = productStories[product.slug];
+  assert.ok(story, `Missing story: ${product.slug}`);
+  assert.ok(productGuide[product.slug].fit || ['spark', 'wonder', 'ember', 'glimmer', 'spark-open'].includes(product.slug), `Missing fit copy: ${product.slug}`);
   const guide = productGuide[product.slug];
   assert.ok(guide, `Missing editorial relationships: ${product.slug}`);
   assert.ok(guide.examples.every(slug => projects.some(project => project.slug === slug)));

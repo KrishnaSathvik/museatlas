@@ -399,3 +399,21 @@
   .footer-compact>div:last-child {font-size:18px;gap:32px;}
   .footer-link {padding-block:10px;}
 }
+
+/* Release A: fact panels, provenance and comparison notes */
+.fact-panel{background:var(--wash);border:1px solid var(--rule);border-radius:12px;padding:32px;display:grid;gap:18px;align-content:start;}
+.fact-panel-name{font-family:var(--font-display);font-size:22px;font-weight:600;color:var(--ink);}
+.fact-panel dl{display:grid;gap:14px;margin:0;}
+.fact-panel dl>div{border-top:1px solid var(--rule-strong);padding-top:12px;}
+.fact-panel dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;}
+.fact-panel dd{margin:4px 0 0;color:var(--ink);font-size:16px;overflow-wrap:anywhere;}
+.fact-panel.compact{padding:20px;margin-bottom:22px;background:var(--paper);}
+.fact-panel.compact .fact-panel-name{font-size:16px;}
+.fact-panel.compact dd{font-size:14px;}
+.verified-note{font-size:14px;color:var(--muted);margin-top:4px;}
+.spec-sources{margin-top:36px;border-top:1px solid var(--rule);padding-top:24px;}
+.spec-sources h3{font-size:16px;}
+.spec-sources p{font-size:14px;margin-top:8px;}
+.spec-sources ul{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px 24px;}
+.spec-sources a{font-size:14px;color:var(--signal);}
+.table-note{font-size:14px;margin-top:12px;color:var(--muted);}

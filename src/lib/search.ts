@@ -1,5 +1,4 @@
-import { models } from "@/data/models";
-import { additionalProducts } from "@/data/products";
+import { catalog, specRows } from "@/data/catalog";
 import { projects } from "@/data/projects";
 import { useCases } from "@/data/use-cases";
 import { useCaseStories } from "@/data/scenarios";
@@ -8,7 +7,16 @@ import { navLinks } from "@/data/nav";
 
 export type SearchResult = { group: string; href: string; label: string; hint: string };
 type Entry = SearchResult & { aliases: string[]; content: string; pricing?: boolean };
-const products = [...models, ...additionalProducts];
+const products = catalog;
+const productAliases: Record<string, string[]> = {
+  voice: ["voice transcribe", "muse voice transcribe"],
+  wonder: ["wonder full", "muse wonder full", "most capable model"],
+  ember: ["cheapest model", "smallest model"],
+  "spark-open": ["open weights", "self host", "self hosted", "816b"],
+  sam: ["segment anything", "segmentation", "sam 3", "sam-3.1"],
+  charm: ["muse charm", "device", "hardware"],
+  muse: ["spaces", "voice mode", "avatar", "availability", "eu", "uk", "countries"],
+};
 const conceptAliases: Record<string, string[]> = {
   "/": ["what is muse", "what is meta muse", "muse atlas", "muse explained", "overview"],
   "/use-cases": ["what can muse do", "what can meta muse do", "what can it do", "muse capabilities", "use cases"],
@@ -18,8 +26,8 @@ const conceptAliases: Record<string, string[]> = {
 const entries: Entry[] = [
   ...products.map(product => ({
     group: "Products", href: `/explore/${product.slug}`, label: product.name, hint: product.purpose,
-    aliases: [product.slug, product.name, `meta ${product.name}`, ...(product.slug === "voice" ? ["voice transcribe", "muse voice transcribe"] : [])],
-    content: [product.summary, product.howItWorks, ...product.capabilities, ...product.limitations, ...product.specs.map(spec => `${spec.label} ${spec.value}`)].join(" "),
+    aliases: [product.slug, product.name, `meta ${product.name}`, ...(product.api?.modelIds ?? []), ...(productAliases[product.slug] ?? [])],
+    content: [product.summary, product.howItWorks, ...product.capabilities, ...product.limitations, ...specRows(product).map(spec => `${spec.label} ${spec.value}`)].join(" "),
   })),
   ...useCases.map(useCase => ({
     group: "Use cases", href: `/use-cases/${useCase.id}`, label: useCase.title, hint: useCase.summary,
@@ -47,7 +55,7 @@ const entries: Entry[] = [
   ...updates.map(update => ({ group: "Updates", href: `/updates#${update.id}`, label: update.title, hint: update.date, aliases: [], content: update.summary })),
   { group: "Concepts", href: "/updates", label: "What’s new", hint: "Dated product announcements.", aliases: ["updates", "announcements"], content: "releases" },
   ...products.flatMap(product => {
-    const price = product.specs.find(spec => /pric(e|ing)|cost/i.test(spec.label));
+    const price = specRows(product).find(spec => /pric(e|ing)|cost/i.test(spec.label));
     const aliases = [product.slug, product.name, `meta ${product.name}`].flatMap(name => ["pricing", "price", "cost", "free"].map(term => `${name} ${term}`).concat([`how much does ${name} cost`, `is ${name} free`]));
     return [{
       group: price ? "Product specifications" : "Official resources",

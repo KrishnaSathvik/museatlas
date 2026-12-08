@@ -1,15 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { FooterLinks } from "./FooterLinks";
-import { models } from "@/data/models";
-import { additionalProducts } from "@/data/products";
+import { catalog } from "@/data/catalog";
 import { exampleMedia } from "@/data/example-media";
 import { projects } from "@/data/projects";
 import { primarySources, updates } from "@/data/security-updates";
 
 const sources = [
   ...primarySources,
-  ...[...models, ...additionalProducts].flatMap(product => product.sources),
+  ...catalog.flatMap(product => product.sources),
   ...projects.flatMap(project => {
     const href = exampleMedia[project.slug]?.recipe ?? project.sourceHref;
     return href ? [{ label: project.title, href }] : [];

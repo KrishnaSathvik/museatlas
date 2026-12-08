@@ -149,14 +149,15 @@ export const useCases: UseCase[] = [
   {
     id: "smart-devices",
     title: "Muse on devices",
-    summary: "Explore Meta’s announced plans for Muse on AI glasses and Muse Charm. The Connect announcement describes future access, not general availability.",
+    summary: "Reach your Muse away from a computer. Muse Charm went on sale in the US in December 2026; Muse on Meta’s AI glasses is announced but not yet available.",
     capabilities: [
       "Act on what you are looking at",
       "Hands-free conversation",
       "Background work during voice interaction",
     ],
     products: [
-      { name: "Muse", role: "The personal agent Meta plans to bring to glasses and dedicated hardware; check current rollout details.", href: "/explore/muse" },
+      { name: "Muse Charm", role: "A $299 pocket device for handing tasks to your Muse by voice or camera, sold in the US only.", href: "/explore/charm" },
+      { name: "Muse", role: "The personal agent behind Charm, which Meta also plans to bring to its AI glasses; check current rollout details.", href: "/explore/muse" },
     ],
     architecture: ["Device", "Muse", "Context", "Action"],
     projectSlugs: [],
@@ -172,7 +173,9 @@ export const useCases: UseCase[] = [
       "Validate end-to-end results",
     ],
     products: [
-      { name: "Muse Spark", role: "Reasons about the overall plan or a bounded task assigned to an individual worker.", href: "/explore/spark" },
+      { name: "Muse Wonder", role: "Meta recommends it for the main loop: planning, delegating to sub-agents and multi-hour runs.", href: "/explore/wonder" },
+      { name: "Muse Ember", role: "Runs the many bounded subtasks a main agent hands out, at low cost per request.", href: "/explore/ember" },
+      { name: "Muse Spark", role: "A lower-cost main loop, or harder individual tasks assigned to a worker.", href: "/explore/spark" },
       { name: "Muse Code", role: "Supports repository work and development tools around separately assigned coding tasks.", href: "/explore/code" },
     ],
     architecture: ["Coordinator", "Workers", "Reviewer", "Merge"],

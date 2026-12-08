@@ -7,9 +7,16 @@ const nodes = [
   { id: "voice", label: "Voice", category: "Media", description: "Turn recorded or streaming speech into text.", x: 58, y: 82 },
   { id: "video", label: "Video", category: "Media preview", description: "Explore the announced video and audio direction.", x: 83, y: 64 },
 ];
+/** Added after the diagram was drawn; listed so the overview stays complete until the diagram is redrawn. */
+const newer = [
+  { id: "wonder", label: "Wonder", description: "Meta’s most capable model, for long-horizon agent work." },
+  { id: "ember", label: "Ember", description: "The efficient model for sub-agents and high-volume tasks." },
+  { id: "spark-open", label: "Spark Open", description: "Spark’s open weights, for your own GPUs." },
+  { id: "charm", label: "Charm", description: "A pocket device for talking to your Muse." },
+];
 export function SystemMap() {
   return <div className="family-overview">
     <DiagramImage id="muse-family" alt="Muse connects Spark for reasoning, Glimmer for local AI, Code for software, Image for image creation, Voice for transcription and Video for media preview." />
-    <ul className="family-roles">{nodes.map(n => <li key={n.id}><strong>{n.label}</strong><p>{n.description}</p></li>)}</ul>
+    <ul className="family-roles">{[...nodes, ...newer].map(n => <li key={n.id}><strong>{n.label}</strong><p>{n.description}</p></li>)}</ul>
   </div>;
 }
