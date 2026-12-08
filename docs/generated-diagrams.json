@@ -4,7 +4,7 @@
     "path": "/diagrams/architecture-main.png",
     "generatedFile": "exec-06a1b83f-11c3-442b-b49f-b3eb6389aea6.png",
     "method": "Built-in ChatGPT image generation",
-    "status": "recreate",
+    "status": "generated",
     "prompt": "Clean technical workflow diagram, landscape 3:2, 1536x1024. White background. Large bold near-black sans-serif title centered at the top. Below it, a row of rounded panels with pale-blue header bands, joined left to right by solid blue #0668e1 arrows; each panel has a bold header, one simple blue line icon and a short caption of one or two lines. Along the bottom, a pale-blue rounded strip listing the technologies, each with a small blue line icon, separated by blue dots. Flat, crisp and editorial, generous spacing, all content inset from the edges. Use exactly the text given below, spelled exactly, and no other text. No logos, no robots, no photos. Title: \"From your goal to a result\". Panels, left to right: \"Your request\" with caption \"What you want done.\"; \"Model\" with caption \"Wonder, Spark or Ember understands and plans.\"; \"Tools and software\" with caption \"Browser, files, code; connected services only with permission.\"; \"Result and review\" with caption \"You inspect it; work repeats if needed.\". Bottom strip: \"Model reasons\", \"Software runs the tools\", \"You review\". Draw a thin blue return arrow labeled \"Inspect and improve\" from the last panel back to the Model panel."
   },
   {
@@ -43,7 +43,7 @@
       "Muse Spark • Isolated workspaces • Git"
     ],
     "revision": "Worker roles: Product manager, Frontend, Backend, Technical writer",
-    "status": "recreate",
+    "status": "generated",
     "prompt": "Clean technical workflow diagram, landscape 3:2, 1536x1024. White background. Large bold near-black sans-serif title centered at the top. Below it, a row of rounded panels with pale-blue header bands, joined left to right by solid blue #0668e1 arrows; each panel has a bold header, one simple blue line icon and a short caption of one or two lines. Along the bottom, a pale-blue rounded strip listing the technologies, each with a small blue line icon, separated by blue dots. Flat, crisp and editorial, generous spacing, all content inset from the edges. Use exactly the text given below, spelled exactly, and no other text. No logos, no robots, no photos. Title: \"Multi-agent product studio\". Panels, left to right: \"Product manager\" with caption \"Writes the brief and runbook; settles every question.\"; \"Kanban board\" with caption \"Tasks linked by real dependencies.\"; \"Specialists\" with caption \"Backend engineer, frontend engineer, technical writer.\"; \"Judge the result\" with caption \"Checked against the brief.\". Bottom strip: \"Muse Spark\", \"Hermes\", \"Kanban board\"."
   },
   {
@@ -57,7 +57,7 @@
       "Repository event → Triage → Review → Patch → Validate",
       "Muse Spark • GitHub • Muse Code patterns"
     ],
-    "status": "recreate",
+    "status": "generated",
     "prompt": "Clean technical workflow diagram, landscape 3:2, 1536x1024. White background. Large bold near-black sans-serif title centered at the top. Below it, a row of rounded panels with pale-blue header bands, joined left to right by solid blue #0668e1 arrows; each panel has a bold header, one simple blue line icon and a short caption of one or two lines. Along the bottom, a pale-blue rounded strip listing the technologies, each with a small blue line icon, separated by blue dots. Flat, crisp and editorial, generous spacing, all content inset from the edges. Use exactly the text given below, spelled exactly, and no other text. No logos, no robots, no photos. Title: \"GitHub repo agent\". Panels, left to right: \"Repository event\" with caption \"An issue, pull request or maintainer comment.\"; \"GitHub Actions\" with caption \"A workflow checks out the repository.\"; \"OpenCode agent\" with caption \"Runs on Muse Spark with allow-listed tools.\"; \"Triage, review or fix\" with caption \"Labels, reviews, or writes a fix with a test.\"; \"Human merge\" with caption \"A person reviews and merges the pull request.\". Bottom strip: \"Muse Spark\", \"OpenCode\", \"GitHub Actions\". Do not draw any company logo, mascot or octocat; use plain generic icons only."
   },
   {
@@ -160,35 +160,35 @@
     "id": "parallel-code-porting",
     "path": "/diagrams/parallel-code-porting.png",
     "method": "Built-in ChatGPT image generation",
-    "status": "pending",
+    "status": "generated",
     "prompt": "Clean technical workflow diagram, landscape 3:2, 1536x1024. White background. Large bold near-black sans-serif title centered at the top. Below it, a row of rounded panels with pale-blue header bands, joined left to right by solid blue #0668e1 arrows; each panel has a bold header, one simple blue line icon and a short caption of one or two lines. Along the bottom, a pale-blue rounded strip listing the technologies, each with a small blue line icon, separated by blue dots. Flat, crisp and editorial, generous spacing, all content inset from the edges. Use exactly the text given below, spelled exactly, and no other text. No logos, no robots, no photos. Title: \"Porting code with Wonder and Ember\". Panels, left to right: \"Plan\" with caption \"Wonder maps the work and writes each handoff.\"; \"Build the checker\" with caption \"An Ember worker compares Python and Rust tokens.\"; \"Port in parallel\" with caption \"16 Ember workers, one language each, in separate worktrees.\"; \"Merge\" with caption \"One worker combines the ports and runs every check.\"; \"Score\" with caption \"Wonder benchmarks; 62 held-out files decide.\". Bottom strip: \"Muse Wonder\", \"Muse Ember\", \"Muse Code\", \"Git worktrees\"."
   },
   {
     "id": "photo-library-subagents",
     "path": "/diagrams/photo-library-subagents.png",
     "method": "Built-in ChatGPT image generation",
-    "status": "pending",
+    "status": "generated",
     "prompt": "Clean technical workflow diagram, landscape 3:2, 1536x1024. White background. Large bold near-black sans-serif title centered at the top. Below it, a row of rounded panels with pale-blue header bands, joined left to right by solid blue #0668e1 arrows; each panel has a bold header, one simple blue line icon and a short caption of one or two lines. Along the bottom, a pale-blue rounded strip listing the technologies, each with a small blue line icon, separated by blue dots. Flat, crisp and editorial, generous spacing, all content inset from the edges. Use exactly the text given below, spelled exactly, and no other text. No logos, no robots, no photos. Title: \"Sorting a photo library with subagents\". Panels, left to right: \"Sample\" with caption \"Wonder captions a sample with Ember.\"; \"Choose albums\" with caption \"Wonder picks the albums from the captions.\"; \"Write the pipeline\" with caption \"One script: 8 photos per request at 512 px.\"; \"Fan out\" with caption \"16 Ember subagents run it on their shards.\"; \"Check\" with caption \"Wonder confirms every photo is filed.\". Bottom strip: \"Muse Wonder\", \"Muse Ember\", \"Muse Code\"."
   },
   {
     "id": "video-sticker-pack",
     "path": "/diagrams/video-sticker-pack.png",
     "method": "Built-in ChatGPT image generation",
-    "status": "pending",
+    "status": "generated",
     "prompt": "Clean technical workflow diagram, landscape 3:2, 1536x1024. White background. Large bold near-black sans-serif title centered at the top. Below it, a row of rounded panels with pale-blue header bands, joined left to right by solid blue #0668e1 arrows; each panel has a bold header, one simple blue line icon and a short caption of one or two lines. Along the bottom, a pale-blue rounded strip listing the technologies, each with a small blue line icon, separated by blue dots. Flat, crisp and editorial, generous spacing, all content inset from the edges. Use exactly the text given below, spelled exactly, and no other text. No logos, no robots, no photos. Title: \"Animated stickers from a video\". Panels, left to right: \"Video + noun\" with caption \"Upload a clip and name the object, such as dog.\"; \"Track and mask\" with caption \"SAM 3.1 follows the object in every frame.\"; \"Cut out\" with caption \"Keep the longest track and remove the background.\"; \"Sticker pack\" with caption \"Three animated 512 x 512 stickers.\". Bottom strip: \"SAM 3.1\", \"FFmpeg\", \"Python\"."
   },
   {
     "id": "speaker-captions",
     "path": "/diagrams/speaker-captions.png",
     "method": "Built-in ChatGPT image generation",
-    "status": "pending",
+    "status": "generated",
     "prompt": "Clean technical workflow diagram, landscape 3:2, 1536x1024. White background. Large bold near-black sans-serif title centered at the top. Below it, a row of rounded panels with pale-blue header bands, joined left to right by solid blue #0668e1 arrows; each panel has a bold header, one simple blue line icon and a short caption of one or two lines. Along the bottom, a pale-blue rounded strip listing the technologies, each with a small blue line icon, separated by blue dots. Flat, crisp and editorial, generous spacing, all content inset from the edges. Use exactly the text given below, spelled exactly, and no other text. No logos, no robots, no photos. Title: \"Speech-bubble captions for each speaker\". Panels, left to right: \"Upload\" with caption \"A conversation video goes to the local server.\"; \"Who spoke when\" with caption \"Muse Voice separates the voices.\"; \"Where they are\" with caption \"SAM 3.1 tracks each person.\"; \"Match\" with caption \"You pair each voice with a person.\"; \"Render\" with caption \"Captions beside each speaker, as an MP4.\". Bottom strip: \"Muse Voice Transcribe\", \"SAM 3.1\", \"React\", \"FFmpeg\"."
   },
   {
     "id": "spark-open-on-mac",
     "path": "/diagrams/spark-open-on-mac.png",
     "method": "Built-in ChatGPT image generation",
-    "status": "pending",
+    "status": "generated",
     "prompt": "Clean technical workflow diagram, landscape 3:2, 1536x1024. White background. Large bold near-black sans-serif title centered at the top. Below it, a row of rounded panels with pale-blue header bands, joined left to right by solid blue #0668e1 arrows; each panel has a bold header, one simple blue line icon and a short caption of one or two lines. Along the bottom, a pale-blue rounded strip listing the technologies, each with a small blue line icon, separated by blue dots. Flat, crisp and editorial, generous spacing, all content inset from the edges. Use exactly the text given below, spelled exactly, and no other text. No logos, no robots, no photos. Title: \"Running Spark Open on Mac Studios\". Panels, left to right: \"Link the Macs\" with caption \"Thunderbolt 5 between every pair, RDMA on.\"; \"Launch\" with caption \"mlx.launch starts the server on every Mac.\"; \"Share the model\" with caption \"Each Mac loads part of the weights.\"; \"Serve\" with caption \"An OpenAI-compatible API on port 8080.\". Bottom strip: \"Muse Spark Open\", \"mlx-lm\", \"Thunderbolt 5\"."
   }
 ]

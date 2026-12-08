@@ -56,7 +56,7 @@
       "path": "/illustrations/scheduled-monitoring.png",
       "prompt": "Minimal editorial software-product illustration. Landscape 4:3 composition. Off-white #f7f8fa and pale gray surfaces, fine black technical linework, restrained electric-blue #0668e1 accents, crisp UI elements, subtle shadows, almost front-on perspective. One clear visual story with generous negative space. No gradients, no decorative text, no logos, no robots, no generic AI glow, no stock imagery. No readable text; use interface marks and icons. All content inset safely from edges. Consistent visual weight and finish across the Muse Explained illustration library. This is an explanatory illustration, not a screenshot of a real product. Subject: A month calendar and a horizontal timeline of evenly spaced clock marks; at one mark a small magnifier scans a short list of issue cards, one card is highlighted in blue, and a compact digest notification panel slides out to the right. Repeating, scheduled checking of a software project; no pipes, valves or industrial objects.",
       "generatedFile": "exec-841c9adc-56a8-4792-bd77-3655df82f795.png",
-      "status": "recreate"
+      "status": "generated"
     },
     {
       "id": "voice-controlled-application",
@@ -140,7 +140,7 @@
       "path": "/illustrations/product-glimmer.png",
       "prompt": "Minimal editorial software-product illustration. Landscape 4:3 composition. Off-white #f7f8fa and pale gray surfaces, fine black technical linework, restrained electric-blue #0668e1 accents, crisp UI elements, subtle shadows, almost front-on perspective. One clear visual story with generous negative space. No gradients, no decorative text, no logos, no robots, no generic AI glow, no stock imagery. No readable text; use interface marks and icons. All content inset safely from edges. Consistent visual weight and finish across the Muse Explained illustration library. This is an explanatory illustration, not a screenshot of a real product. Subject: A compact desktop workstation tower and monitor drawn in the same flat line style as the rest of the library, with a large blue processor shown in a clean cutaway panel. Local files and three small tool modules sit inside a solid perimeter line that encloses the whole workstation; nothing crosses the perimeter. Flat technical linework, no photographic textures, fans or circuit-board detail.",
       "generatedFile": "exec-b652c10f-fb9d-4cff-b981-e86e5ef09f47.png",
-      "status": "recreate"
+      "status": "generated"
     },
     {
       "id": "product-code",
@@ -239,31 +239,31 @@
       "id": "parallel-code-porting",
       "path": "/illustrations/parallel-code-porting.png",
       "prompt": "Minimal editorial software-product illustration. Landscape 4:3 composition. Off-white #f7f8fa and pale gray surfaces, fine black technical linework, restrained electric-blue #0668e1 accents, crisp UI elements, subtle shadows, almost front-on perspective. One clear visual story with generous negative space. No gradients, no decorative text, no logos, no robots, no generic AI glow, no stock imagery. No readable text; use interface marks and icons. All content inset safely from edges. Consistent visual weight and finish across the Muse Explained illustration library. This is an explanatory illustration, not a screenshot of a real product. Subject: On the left, a large planner panel with a checklist. In the middle, sixteen thin parallel lanes, each turning an indented code block into a bracketed code block. Under the lanes, two rows of small token chips line up exactly to show a match check. On the right, the lanes merge into one source tree with a blue check. Convey a planner with many parallel workers and a matching check.",
-      "status": "pending"
+      "status": "generated"
     },
     {
       "id": "photo-library-subagents",
       "path": "/illustrations/photo-library-subagents.png",
       "prompt": "Minimal editorial software-product illustration. Landscape 4:3 composition. Off-white #f7f8fa and pale gray surfaces, fine black technical linework, restrained electric-blue #0668e1 accents, crisp UI elements, subtle shadows, almost front-on perspective. One clear visual story with generous negative space. No gradients, no decorative text, no logos, no robots, no generic AI glow, no stock imagery. No readable text; use interface marks and icons. All content inset safely from edges. Consistent visual weight and finish across the Muse Explained illustration library. This is an explanatory illustration, not a screenshot of a real product. Subject: On the left, a large inbox stack of abstract photo thumbnails (simple landscapes, objects and animals; no people). It splits into many small parallel streams; each passes a tiny caption tag and lands in one of eight album folders marked only by icons: cup, paw, car, building, leaf, mountain, house, suitcase. A small planner panel at the top oversees the split.",
-      "status": "pending"
+      "status": "generated"
     },
     {
       "id": "video-sticker-pack",
       "path": "/illustrations/video-sticker-pack.png",
       "prompt": "Minimal editorial software-product illustration. Landscape 4:3 composition. Off-white #f7f8fa and pale gray surfaces, fine black technical linework, restrained electric-blue #0668e1 accents, crisp UI elements, subtle shadows, almost front-on perspective. One clear visual story with generous negative space. No gradients, no decorative text, no logos, no robots, no generic AI glow, no stock imagery. No readable text; use interface marks and icons. All content inset safely from edges. Consistent visual weight and finish across the Muse Explained illustration library. This is an explanatory illustration, not a screenshot of a real product. Subject: Three stages from left to right: a filmstrip of a simple dog silhouette mid-jump; the same dog on a checkerboard transparency background, traced by a bold blue mask outline; three die-cut sticker shapes of the dog in different poses resting on a chat-bubble panel. Thin arrows link the stages.",
-      "status": "pending"
+      "status": "generated"
     },
     {
       "id": "speaker-captions",
       "path": "/illustrations/speaker-captions.png",
       "prompt": "Minimal editorial software-product illustration. Landscape 4:3 composition. Off-white #f7f8fa and pale gray surfaces, fine black technical linework, restrained electric-blue #0668e1 accents, crisp UI elements, subtle shadows, almost front-on perspective. One clear visual story with generous negative space. No gradients, no decorative text, no logos, no robots, no generic AI glow, no stock imagery. No readable text; use interface marks and icons. All content inset safely from edges. Consistent visual weight and finish across the Muse Explained illustration library. This is an explanatory illustration, not a screenshot of a real product. Subject: A video frame with two simplified, faceless figures in conversation, each outlined by a faint mask contour (one blue, one gray). Below the frame, an audio waveform split into two lanes; thin connector lines tie each lane to its matching figure. A speech bubble with placeholder lines is anchored above the head of the blue-outlined figure.",
-      "status": "pending"
+      "status": "generated"
     },
     {
       "id": "spark-open-on-mac",
       "path": "/illustrations/spark-open-on-mac.png",
       "prompt": "Minimal editorial software-product illustration. Landscape 4:3 composition. Off-white #f7f8fa and pale gray surfaces, fine black technical linework, restrained electric-blue #0668e1 accents, crisp UI elements, subtle shadows, almost front-on perspective. One clear visual story with generous negative space. No gradients, no decorative text, no logos, no robots, no generic AI glow, no stock imagery. No readable text; use interface marks and icons. All content inset safely from edges. Consistent visual weight and finish across the Muse Explained illustration library. This is an explanatory illustration, not a screenshot of a real product. Subject: Four compact, square, generic desktop computers stand in a ring, every pair linked by thick cables. A single model block above them splits into four quarter-shares, one dropping into each computer. A small terminal window to the side shows an API endpoint glyph. Generic hardware, no brand likeness.",
-      "status": "pending"
+      "status": "generated"
     }
   ]
 }

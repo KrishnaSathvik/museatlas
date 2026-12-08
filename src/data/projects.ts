@@ -118,7 +118,6 @@ export const projects: MuseProject[] = [
     sourceHref: "https://github.com/meta-models/meta-model-cookbook/tree/main/03_use_cases/08_multi_agent_orchestration",
     sourceLabel: "Meta Model API examples",
     limitations: ["Coordination overhead", "The product manager is the only arbiter, so its judgement shapes the result"],
-    diagram: null,
   },
   {
     slug: "github-automation",
@@ -135,7 +134,6 @@ export const projects: MuseProject[] = [
     sourceHref: "https://github.com/meta-models/meta-model-cookbook/tree/main/03_use_cases/11_github_repo_agent",
     sourceLabel: "Meta Model API examples",
     limitations: ["Needs least-privilege tokens; the recipe never closes issues and a person merges every fix", "Review quality varies by task"],
-    diagram: null,
   },
   {
     slug: "computer-use-on-linux",
@@ -260,8 +258,6 @@ export const projects: MuseProject[] = [
       "Runs unattended, so Meta recommends a disposable sample project",
       "Models are non-deterministic; Meta’s figures come from its own runs",
     ],
-    illustration: null,
-    diagram: null,
   },
   {
     slug: "photo-library-subagents",
@@ -284,8 +280,6 @@ export const projects: MuseProject[] = [
       "Album names and file layout change from run to run",
       "A key with a low rate limit can hit 429 errors; ask for fewer subagents",
     ],
-    illustration: null,
-    diagram: null,
   },
   {
     slug: "video-sticker-pack",
@@ -307,8 +301,6 @@ export const projects: MuseProject[] = [
       "When several matching animals appear, it picks the one present in the most frames unless you pass a track ID",
       "Videos are uploaded and processed as files, not analysed live",
     ],
-    illustration: null,
-    diagram: null,
   },
   {
     slug: "speaker-captions",
@@ -331,8 +323,6 @@ export const projects: MuseProject[] = [
       "Works on uploaded files, not live video",
       "The render is at the analysis size, 960 pixels on the longest edge by default",
     ],
-    illustration: null,
-    diagram: null,
   },
   {
     slug: "spark-open-on-mac",
@@ -355,8 +345,6 @@ export const projects: MuseProject[] = [
       "Every pair of Macs needs a direct Thunderbolt 5 link, and each Mac stores the full checkpoint",
       "Meta estimates about four hours to complete",
     ],
-    illustration: null,
-    diagram: null,
   },
 ];
 
