@@ -54,7 +54,7 @@ Run `npm run check:seo` to verify metadata, images, structured data, redirects, 
 | Guides (`/guides`, `/guides/<slug>`) | Using Muse, first API request, choosing a model, costs, agent architecture, self-hosting |
 | How it works | Architecture, tools, memory, computer use |
 | Use cases / Examples | Tasks and documented workflows |
-| Updates (`/updates`, `/updates/feed.xml`) | Dated announcements, with an RSS feed |
+| Updates (`/updates`) | Dated announcements |
 | Safety | Permissions, environments, privacy, risks |
 
 Model pages stay at `/explore/<slug>`; `/models/*`, `/compare`, `/resources`, `/hardware` and `/security` remain permanent redirects, so no new page reuses those paths.
@@ -65,7 +65,7 @@ Facts live in typed records under `src/data/`:
 
 - `models.ts`, `products.ts` — one record per model, product or device, with structured API facts (IDs, context, token prices), meters (per-image, per-hour, per-frame prices), plans, sources and a `verifiedAt` date. `catalog.ts` combines them; pages, search, comparison tables and the calculator all read from it, so a price changes in one place.
 - `guides.ts` — guide content, which pulls prices and specs from the catalog rather than restating them.
-- `security-updates.ts` — the Updates timeline and RSS feed, newest first.
+- `security-updates.ts` — the Updates timeline, newest first.
 
 `docs/research/SOURCES.md` describes the sourcing rules.
 

@@ -23,7 +23,7 @@ const expectations = [
   ['sam-3.1', '/explore/sam'], ['charm', '/explore/charm'], ['charm price', '/explore/charm#specifications'],
   ['spaces', '/explore/muse'], ['muse ember', '/explore/ember'],
   ['compare', '/comparison'], ['wonder vs spark', '/comparison'], ['pricing calculator', '/pricing'], ['cost calculator', '/pricing'],
-  ['api key', '/guides/quickstart'], ['quickstart', '/guides/quickstart'], ['rss', '/updates'], ['guides', '/guides'],
+  ['api key', '/guides/quickstart'], ['quickstart', '/guides/quickstart'], ['guides', '/guides'],
   ['self hosting', '/guides/self-host-open-weights'], ['choose a model', '/guides/choose-a-model'], ['reduce costs', '/guides/control-costs'],
   ['how to use muse', '/guides/using-muse'], ['glimmer pricing', '/pricing'], ['how it works', '/how-it-works'],
 ];

@@ -462,9 +462,6 @@
 .code-tabs pre{margin:0;padding:20px;overflow:auto;font-family:var(--font-mono);font-size:13px;line-height:1.7;color:#e3edfa;}
 .code-tabs pre:focus-visible{outline:2px solid var(--signal);outline-offset:-2px;}
 .code-tabs code{font-size:inherit;white-space:pre;}
-.feed-link{font-size:14px;margin:-24px 0 24px;}
-.feed-link a{color:var(--signal);margin-left:4px;}
-.feed-link button{color:var(--signal);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
 @media(max-width:900px){.calc-body{grid-template-columns:1fr;}}
 @media(max-width:480px){.calc-inputs{grid-template-columns:1fr;padding:20px;}.calc-result{padding:20px;}}
 .family-map{background:var(--wash);border-radius:16px;padding:22px;}

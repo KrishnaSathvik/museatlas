@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
       { source: "/code", destination: "/explore/code", permanent: true },
       { source: "/local", destination: "/explore/glimmer", permanent: true },
       { source: "/compare", destination: "/comparison", permanent: true },
+      { source: "/updates/feed.xml", destination: "/updates", permanent: true },
       { source: "/hardware", destination: "/updates", permanent: true },
       {
         source: "/projects/browser-verified-web-designer",
