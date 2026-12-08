@@ -16,20 +16,13 @@ The family map, shared hosted/local architecture and ten example architectures a
 
 The expanded-content browser review covers 25 routes at desktop and phone sizes, image decoding, overflow, all walkthrough steps, inline safety and sources, authentic example thumbnails and gallery filtering. Review screenshots and results are saved under output/review/expanded.
 
-## Pending art (December 2026)
+## December 2026 additions
 
-Fifteen assets are requested in `art-requests.md` and listed as `"status": "pending"` in `visual-assets.json` and `generated-diagrams.json`:
+All 20 assets requested in `art-requests.md` were generated and saved:
+- 15 new: five model illustrations, plus an illustration and a diagram for each of the five new examples
+- 5 replacements
 
-- illustrations for Wonder, Ember, Spark Open, SAM 3.1 and Charm
-- illustrations and diagrams for the five new examples
-
-Until they arrive:
-
-- Projects with `illustration: null` show their authentic recipe screenshot in a 4:3 frame.
-- Projects with `diagram: null` show a text flow built from their `architecture` string.
-- Models with `illustration: null` show a fact panel.
-
-To switch an asset on:
-
-1. Delete the `null` field.
-2. Run `npm run check:user-flow`, which confirms the file exists.
+The fallbacks remain for future additions:
+- A project with `illustration: null` shows its recipe screenshot.
+- A project with `diagram: null` shows a text flow.
+- A model with `illustration: null` shows a fact panel.

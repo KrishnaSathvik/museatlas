@@ -142,7 +142,6 @@ export const models: MuseModel[] = [
     group: "reasoning",
     released: "October 12, 2026",
     verifiedAt: "2026-12-08",
-    illustration: "product-spark",
     purpose: "Meta's most capable model, for complex software engineering and long-horizon agent work.",
     summary:
       "Muse Wonder is Meta's most capable model, built for complex software engineering and long-horizon agentic work: changes made and verified across many files in a real repository, multi-hour runs that delegate to sub-agents, and parallel tool calls with recovery from errors. It is in preview on Meta Model API and in Muse Code. A higher-capability variant, Muse Wonder Full, is available only inside Muse Code on the Power Usage and Maximum Usage plans.",
@@ -204,7 +203,6 @@ export const models: MuseModel[] = [
     group: "reasoning",
     released: "November 9, 2026",
     verifiedAt: "2026-12-08",
-    illustration: "product-spark",
     purpose: "Meta's smallest, most efficient model, for high-volume and repeated work.",
     summary:
       "Muse Ember is the efficient execution model in the Muse family. It is built for bounded work that repeats many times: the sub-agent tasks, tool calls and routing inside larger agent workflows, and the same task run across thousands of images, files or records. Meta pairs it with Spark or Wonder — the larger model plans, and Ember handles the volume.",
@@ -313,7 +311,6 @@ export const models: MuseModel[] = [
     group: "open-weight",
     released: "October 15, 2026",
     verifiedAt: "2026-12-08",
-    illustration: null,
     purpose: "The open-weight release of Muse Spark: 816B parameters for self-hosted agentic and coding work.",
     summary:
       "Muse Spark Open is the open-weight release of Muse Spark, Meta's agentic and coding model. It is a natively multimodal sparse mixture-of-experts model with 816B total parameters, 42B of them active per token, and a 1M-token context window. You can serve it on your own GPUs so every prompt and response stays inside your infrastructure, or call it through a hosted provider.",
@@ -465,7 +462,6 @@ export const models: MuseModel[] = [
     group: "media",
     released: "September 18, 2026 (on Meta Model API)",
     verifiedAt: "2026-12-08",
-    illustration: null,
     purpose: "Find, segment and track objects in images and video through Meta Model API.",
     summary:
       "Segment Anything Model (SAM) is Meta's segmentation model family, originally released as open research models. Its latest version, SAM 3.1, is hosted on Meta Model API alongside the Muse models, though it is not part of the Muse brand. Send an image or video with a short phrase such as \"yellow school bus\", and it returns every match as a box and a pixel mask; or mark objects with boxes, points or masks and it tracks them through a video.",

@@ -209,31 +209,31 @@
       "id": "product-wonder",
       "path": "/illustrations/product-wonder.png",
       "prompt": "Minimal editorial software-product illustration. Landscape 4:3 composition. Off-white #f7f8fa and pale gray surfaces, fine black technical linework, restrained electric-blue #0668e1 accents, crisp UI elements, subtle shadows, almost front-on perspective. One clear visual story with generous negative space. No gradients, no decorative text, no logos, no robots, no generic AI glow, no stock imagery. No readable text; use interface marks and icons. All content inset safely from edges. Consistent visual weight and finish across the Muse Explained illustration library. This is an explanatory illustration, not a screenshot of a real product. Subject: A large central planning console holds a layered task tree. Thin lines carry small handoff cards from it to four smaller worker panels, and their results return to a review panel marked with a blue check. The console is clearly the largest element: one model plans and checks, others carry out the work.",
-      "status": "pending"
+      "status": "generated"
     },
     {
       "id": "product-ember",
       "path": "/illustrations/product-ember.png",
       "prompt": "Minimal editorial software-product illustration. Landscape 4:3 composition. Off-white #f7f8fa and pale gray surfaces, fine black technical linework, restrained electric-blue #0668e1 accents, crisp UI elements, subtle shadows, almost front-on perspective. One clear visual story with generous negative space. No gradients, no decorative text, no logos, no robots, no generic AI glow, no stock imagery. No readable text; use interface marks and icons. All content inset safely from edges. Consistent visual weight and finish across the Muse Explained illustration library. This is an explanatory illustration, not a screenshot of a real product. Subject: One small, efficient engine module feeds many identical lightweight task cards that run in parallel lanes, like a fast, orderly conveyor. Each card ends in a tiny blue check. Emphasis on volume, speed and economy, not on size.",
-      "status": "pending"
+      "status": "generated"
     },
     {
       "id": "product-spark-open",
       "path": "/illustrations/product-spark-open.png",
       "prompt": "Minimal editorial software-product illustration. Landscape 4:3 composition. Off-white #f7f8fa and pale gray surfaces, fine black technical linework, restrained electric-blue #0668e1 accents, crisp UI elements, subtle shadows, almost front-on perspective. One clear visual story with generous negative space. No gradients, no decorative text, no logos, no robots, no generic AI glow, no stock imagery. No readable text; use interface marks and icons. All content inset safely from edges. Consistent visual weight and finish across the Muse Explained illustration library. This is an explanatory illustration, not a screenshot of a real product. Subject: A layered block of model weights lifts out of an open package and slides into a server rack the viewer owns. A solid perimeter line encloses the rack to show self-hosting. An unlocked padlock icon sits beside the package. Data-center hardware, not a laptop.",
-      "status": "pending"
+      "status": "generated"
     },
     {
       "id": "product-sam",
       "path": "/illustrations/product-sam.png",
       "prompt": "Minimal editorial software-product illustration. Landscape 4:3 composition. Off-white #f7f8fa and pale gray surfaces, fine black technical linework, restrained electric-blue #0668e1 accents, crisp UI elements, subtle shadows, almost front-on perspective. One clear visual story with generous negative space. No gradients, no decorative text, no logos, no robots, no generic AI glow, no stock imagery. No readable text; use interface marks and icons. All content inset safely from edges. Consistent visual weight and finish across the Muse Explained illustration library. This is an explanatory illustration, not a screenshot of a real product. Subject: A photo frame and a short filmstrip of four frames. One subject in every frame is outlined by a precise blue mask contour that follows it from frame to frame. A faint pixel grid shows in one corner, and a small numbered track marker sits on the outline.",
-      "status": "pending"
+      "status": "generated"
     },
     {
       "id": "product-charm",
       "path": "/illustrations/product-charm.png",
       "prompt": "Minimal editorial software-product illustration. Landscape 4:3 composition. Off-white #f7f8fa and pale gray surfaces, fine black technical linework, restrained electric-blue #0668e1 accents, crisp UI elements, subtle shadows, almost front-on perspective. One clear visual story with generous negative space. No gradients, no decorative text, no logos, no robots, no generic AI glow, no stock imagery. No readable text; use interface marks and icons. All content inset safely from edges. Consistent visual weight and finish across the Muse Explained illustration library. This is an explanatory illustration, not a screenshot of a real product. Subject: A small, generic pocket device with a round display and a speaker grille rests beside a phone. Sound-wave arcs and a small camera icon come from the device. A thin line connects it to a floating agent panel with approval toggles. Generic object, not a likeness of any real product.",
-      "status": "pending"
+      "status": "generated"
     },
     {
       "id": "parallel-code-porting",

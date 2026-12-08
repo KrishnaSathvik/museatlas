@@ -70,7 +70,7 @@ export const additionalProducts: MuseModel[] = [
   },
   {
     slug:"charm",name:"Muse Charm",shortName:"Charm",kind:"device",group:"device",
-    released:"December 3, 2026",verifiedAt:"2026-12-08",illustration:null,
+    released:"December 3, 2026",verifiedAt:"2026-12-08",
     purpose:"A pocket-sized device for talking to your Muse away from your phone or computer.",
     summary:"Muse Charm is the first physical device made for Muse. Press its button, say or show what you want, and your Muse handles it. The whole 2-inch screen is given to your Muse, whose name, look and voice you choose. It costs $299 in a limited first run and is sold in the US only.",
     howItWorks:"Charm is a way to reach the same Muse you use in the app: requests go to your Muse, which works on them with your connected services and approvals. It connects over Verizon 5G, Wi-Fi or Bluetooth, and its cameras capture an image only when you ask Muse to take a photo or tap the screen.",
