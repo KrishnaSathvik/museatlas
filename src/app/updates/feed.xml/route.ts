@@ -14,5 +14,5 @@ export function GET() {
   }).join("");
   const latest = updates.map(updateDate).sort((a, b) => b.getTime() - a.getTime())[0];
   const xml = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${escape(`${SITE_NAME} — Meta Muse updates`)}</title><link>${escape(absoluteUrl("/updates"))}</link><atom:link href="${escape(absoluteUrl("/updates/feed.xml"))}" rel="self" type="application/rss+xml"/><description>Dated Meta Muse announcements: models, products, devices and safety updates, with links to the original sources.</description><language>en-us</language><lastBuildDate>${latest.toUTCString()}</lastBuildDate>${items}</channel></rss>`;
-  return new Response(xml, { headers: { "Content-Type": "application/rss+xml; charset=utf-8" } });
+  return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8" } });
 }
