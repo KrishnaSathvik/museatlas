@@ -54,9 +54,9 @@
     {
       "id": "scheduled-monitoring",
       "path": "/illustrations/scheduled-monitoring.png",
-      "prompt": "Minimal editorial software-product illustration. Landscape 4:3 composition. Off-white #f7f8fa and pale gray surfaces, fine black technical linework, restrained electric-blue #0668e1 accents, crisp UI elements, subtle shadows, almost front-on perspective. One clear visual story with generous negative space. No gradients, no decorative text, no logos, no robots, no generic AI glow, no stock imagery. No readable text; use interface marks and icons. All content inset safely from edges. Consistent visual weight and finish across the Muse Explained illustration library. This is an explanatory illustration, not a screenshot of a real product. Subject: A calendar and horizontal clock timeline with repeating inspection marks, one detected condition highlighted in blue, and a notification panel. Time and recurrence are the main visual.",
+      "prompt": "Minimal editorial software-product illustration. Landscape 4:3 composition. Off-white #f7f8fa and pale gray surfaces, fine black technical linework, restrained electric-blue #0668e1 accents, crisp UI elements, subtle shadows, almost front-on perspective. One clear visual story with generous negative space. No gradients, no decorative text, no logos, no robots, no generic AI glow, no stock imagery. No readable text; use interface marks and icons. All content inset safely from edges. Consistent visual weight and finish across the Muse Explained illustration library. This is an explanatory illustration, not a screenshot of a real product. Subject: A month calendar and a horizontal timeline of evenly spaced clock marks; at one mark a small magnifier scans a short list of issue cards, one card is highlighted in blue, and a compact digest notification panel slides out to the right. Repeating, scheduled checking of a software project; no pipes, valves or industrial objects.",
       "generatedFile": "exec-841c9adc-56a8-4792-bd77-3655df82f795.png",
-      "status": "generated"
+      "status": "recreate"
     },
     {
       "id": "voice-controlled-application",
@@ -138,9 +138,9 @@
     {
       "id": "product-glimmer",
       "path": "/illustrations/product-glimmer.png",
-      "prompt": "Minimal editorial software-product illustration. Landscape 4:3 composition. Off-white #f7f8fa and pale gray surfaces, fine black technical linework, restrained electric-blue #0668e1 accents, crisp UI elements, subtle shadows, almost front-on perspective. One clear visual story with generous negative space. No gradients, no decorative text, no logos, no robots, no generic AI glow, no stock imagery. No readable text; use interface marks and icons. All content inset safely from edges. Consistent visual weight and finish across the Muse Explained illustration library. This is an explanatory illustration, not a screenshot of a real product. Subject: Close-up laptop cutaway containing a large blue processor, local file system and small tool modules; a solid perimeter makes hardware containment obvious. Precise hardware-oriented illustration.",
+      "prompt": "Minimal editorial software-product illustration. Landscape 4:3 composition. Off-white #f7f8fa and pale gray surfaces, fine black technical linework, restrained electric-blue #0668e1 accents, crisp UI elements, subtle shadows, almost front-on perspective. One clear visual story with generous negative space. No gradients, no decorative text, no logos, no robots, no generic AI glow, no stock imagery. No readable text; use interface marks and icons. All content inset safely from edges. Consistent visual weight and finish across the Muse Explained illustration library. This is an explanatory illustration, not a screenshot of a real product. Subject: A compact desktop workstation tower and monitor drawn in the same flat line style as the rest of the library, with a large blue processor shown in a clean cutaway panel. Local files and three small tool modules sit inside a solid perimeter line that encloses the whole workstation; nothing crosses the perimeter. Flat technical linework, no photographic textures, fans or circuit-board detail.",
       "generatedFile": "exec-b652c10f-fb9d-4cff-b981-e86e5ef09f47.png",
-      "status": "generated"
+      "status": "recreate"
     },
     {
       "id": "product-code",

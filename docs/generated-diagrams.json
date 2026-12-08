@@ -3,7 +3,9 @@
     "id": "architecture-main",
     "path": "/diagrams/architecture-main.png",
     "generatedFile": "exec-06a1b83f-11c3-442b-b49f-b3eb6389aea6.png",
-    "method": "Built-in ChatGPT image generation"
+    "method": "Built-in ChatGPT image generation",
+    "status": "recreate",
+    "prompt": "Clean technical workflow diagram, landscape 3:2, 1536x1024. White background. Large bold near-black sans-serif title centered at the top. Below it, a row of rounded panels with pale-blue header bands, joined left to right by solid blue #0668e1 arrows; each panel has a bold header, one simple blue line icon and a short caption of one or two lines. Along the bottom, a pale-blue rounded strip listing the technologies, each with a small blue line icon, separated by blue dots. Flat, crisp and editorial, generous spacing, all content inset from the edges. Use exactly the text given below, spelled exactly, and no other text. No logos, no robots, no photos. Title: \"From your goal to a result\". Panels, left to right: \"Your request\" with caption \"What you want done.\"; \"Model\" with caption \"Wonder, Spark or Ember understands and plans.\"; \"Tools and software\" with caption \"Browser, files, code; connected services only with permission.\"; \"Result and review\" with caption \"You inspect it; work repeats if needed.\". Bottom strip: \"Model reasons\", \"Software runs the tools\", \"You review\". Draw a thin blue return arrow labeled \"Inspect and improve\" from the last panel back to the Model panel."
   },
   {
     "id": "browser-based-website-development",
@@ -40,7 +42,9 @@
       "Coordinator → Specialized workers → Review → Merge",
       "Muse Spark • Isolated workspaces • Git"
     ],
-    "revision": "Worker roles: Product manager, Frontend, Backend, Technical writer"
+    "revision": "Worker roles: Product manager, Frontend, Backend, Technical writer",
+    "status": "recreate",
+    "prompt": "Clean technical workflow diagram, landscape 3:2, 1536x1024. White background. Large bold near-black sans-serif title centered at the top. Below it, a row of rounded panels with pale-blue header bands, joined left to right by solid blue #0668e1 arrows; each panel has a bold header, one simple blue line icon and a short caption of one or two lines. Along the bottom, a pale-blue rounded strip listing the technologies, each with a small blue line icon, separated by blue dots. Flat, crisp and editorial, generous spacing, all content inset from the edges. Use exactly the text given below, spelled exactly, and no other text. No logos, no robots, no photos. Title: \"Multi-agent product studio\". Panels, left to right: \"Product manager\" with caption \"Writes the brief and runbook; settles every question.\"; \"Kanban board\" with caption \"Tasks linked by real dependencies.\"; \"Specialists\" with caption \"Backend engineer, frontend engineer, technical writer.\"; \"Judge the result\" with caption \"Checked against the brief.\". Bottom strip: \"Muse Spark\", \"Hermes\", \"Kanban board\"."
   },
   {
     "id": "github-automation",
@@ -52,7 +56,9 @@
       "GitHub automation",
       "Repository event → Triage → Review → Patch → Validate",
       "Muse Spark • GitHub • Muse Code patterns"
-    ]
+    ],
+    "status": "recreate",
+    "prompt": "Clean technical workflow diagram, landscape 3:2, 1536x1024. White background. Large bold near-black sans-serif title centered at the top. Below it, a row of rounded panels with pale-blue header bands, joined left to right by solid blue #0668e1 arrows; each panel has a bold header, one simple blue line icon and a short caption of one or two lines. Along the bottom, a pale-blue rounded strip listing the technologies, each with a small blue line icon, separated by blue dots. Flat, crisp and editorial, generous spacing, all content inset from the edges. Use exactly the text given below, spelled exactly, and no other text. No logos, no robots, no photos. Title: \"GitHub repo agent\". Panels, left to right: \"Repository event\" with caption \"An issue, pull request or maintainer comment.\"; \"GitHub Actions\" with caption \"A workflow checks out the repository.\"; \"OpenCode agent\" with caption \"Runs on Muse Spark with allow-listed tools.\"; \"Triage, review or fix\" with caption \"Labels, reviews, or writes a fix with a test.\"; \"Human merge\" with caption \"A person reviews and merges the pull request.\". Bottom strip: \"Muse Spark\", \"OpenCode\", \"GitHub Actions\". Do not draw any company logo, mascot or octocat; use plain generic icons only."
   },
   {
     "id": "computer-use-on-linux",
