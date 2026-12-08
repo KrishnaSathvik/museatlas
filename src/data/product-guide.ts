@@ -34,7 +34,7 @@ export const productGuide: Record<string, ProductGuide> = {
   },
   image: {
     fit: "Image creates and edits visuals. Spark can help reason about a brief or inspect inputs; the application manages the generation and editing workflow.",
-    examples: [],
+    examples: ["video-sticker-pack"],
     related: [
       { title: "Muse Spark", href: "/explore/spark", description: "Understands visual inputs and reasons about a brief; distinct from generating an image." },
       { title: "Segment Anything Model 3.1", href: "/explore/sam", description: "Masks objects in images and video — useful for targeted edits." },
@@ -44,7 +44,7 @@ export const productGuide: Record<string, ProductGuide> = {
   },
   voice: {
     fit: "Voice Transcribe turns audio into text. Spark or your application can interpret that text and choose an action. Voice Transcribe itself does not generate speech.",
-    examples: ["voice-controlled-application"],
+    examples: ["voice-controlled-application", "speaker-captions"],
     related: [{ title: "Muse Spark", href: "/explore/spark", description: "Can interpret transcript text and plan an action through an application's tools." }],
     task: { label: "Explore voice-input tasks", href: "/use-cases/voice" },
   },
@@ -64,7 +64,7 @@ export const productGuide: Record<string, ProductGuide> = {
     task: { label: "Explore personal tasks", href: "/use-cases/personal-productivity" },
   },
   wonder: {
-    examples: [],
+    examples: ["parallel-code-porting", "photo-library-subagents"],
     related: [
       { title: "Muse Ember", href: "/explore/ember", description: "Pair it with Wonder: Wonder plans on the main loop, Ember runs the sub-agent tasks." },
       { title: "Muse Code", href: "/explore/code", description: "Where Wonder Full, the higher-capability variant, is available." },
@@ -73,7 +73,7 @@ export const productGuide: Record<string, ProductGuide> = {
     task: { label: "Explore coordinated AI work", href: "/use-cases/multi-agent" },
   },
   ember: {
-    examples: [],
+    examples: ["parallel-code-porting", "photo-library-subagents"],
     related: [
       { title: "Muse Wonder", href: "/explore/wonder", description: "The larger model Meta pairs with Ember for planning." },
       { title: "Muse Spark", href: "/explore/spark", description: "Use it instead for hard single-shot coding or knowledge-heavy questions." },
@@ -81,7 +81,7 @@ export const productGuide: Record<string, ProductGuide> = {
     task: { label: "Explore coordinated AI work", href: "/use-cases/multi-agent" },
   },
   "spark-open": {
-    examples: [],
+    examples: ["spark-open-on-mac"],
     related: [
       { title: "Muse Spark", href: "/explore/spark", description: "The Meta-hosted model on Meta Model API, with no GPUs to run." },
       { title: "Muse Glimmer", href: "/explore/glimmer", description: "A 30B open-weight model under Apache 2.0, small enough for a workstation." },
@@ -90,7 +90,7 @@ export const productGuide: Record<string, ProductGuide> = {
   },
   sam: {
     fit: "SAM 3.1 is not a Muse model, but it is hosted on the same Meta Model API with the same key. It returns geometry; Wonder, Spark or Ember can decide what to segment and explain the result.",
-    examples: [],
+    examples: ["video-sticker-pack", "speaker-captions"],
     related: [
       { title: "Muse Image", href: "/explore/image", description: "Generate and edit images; SAM masks can target an edit." },
       { title: "Muse Ember", href: "/explore/ember", description: "A low-cost reasoning model for interpreting many images before segmenting." },

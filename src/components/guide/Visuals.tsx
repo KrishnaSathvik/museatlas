@@ -1,5 +1,5 @@
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
-import { Illustration } from "./Illustration";
+import { ProjectArt } from "./ProjectArt";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { MuseProject } from "@/data/projects";
@@ -14,7 +14,7 @@ export function Process({ steps }: { steps: string[] }) {
   return <ol className="process">{steps.map((s,i)=><li key={`${i}-${s}`}><span className="process-dot">{i+1}</span><strong>{s}</strong></li>)}</ol>;
 }
 export function ExampleCard({ project }: { project: MuseProject }) {
-  return <Link href={`/examples/${project.slug}`} className="example-card"><div className="example-art"><Illustration id={project.slug} alt={`Illustrative workflow: ${project.title}`}/><div className="example-workflow">{project.process.slice(0,3).map((step,i)=><span key={step}>{i+1}. {step}</span>)}</div></div><div className="example-copy"><h3>{project.title}</h3><p>{project.summary}</p><span className="text-link">View example <ArrowIcon/></span></div></Link>;
+  return <Link href={`/examples/${project.slug}`} className="example-card"><div className="example-art"><ProjectArt project={project}/><div className="example-workflow">{project.process.slice(0,3).map((step,i)=><span key={step}>{i+1}. {step}</span>)}</div></div><div className="example-copy"><h3>{project.title}</h3><p>{project.summary}</p><span className="text-link">View example <ArrowIcon/></span></div></Link>;
 }
 
 export function PageIntro({ title, children }: { title: string; children: ReactNode }) {

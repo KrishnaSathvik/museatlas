@@ -65,6 +65,15 @@ for (const entry of catalog) {
   assert.ok(specRows(entry).every(row => row.value && !/checked [A-Z]/.test(row.label)), `Per-row check dates belong in verifiedAt: ${entry.slug}`);
   if (entry.illustration !== null) assert.ok(existsSync(resolve(root, 'public/illustrations', `${entry.illustration ?? `product-${entry.slug}`}.png`)), `Missing illustration: ${entry.slug}`);
 }
+const { exampleMedia } = load('src/data/example-media.ts');
+const { exampleStepDetails } = load('src/data/example-steps.ts');
+for (const project of projects) {
+  const media = exampleMedia[project.slug];
+  assert.ok(media && existsSync(resolve(root, 'public', media.src.slice(1))), `Missing example media: ${project.slug}`);
+  if (project.illustration !== null) assert.ok(existsSync(resolve(root, 'public/illustrations', `${project.slug}.png`)), `Missing illustration: ${project.slug}`);
+  if (project.diagram !== null) assert.ok(existsSync(resolve(root, 'public/diagrams', `${project.slug}.png`)), `Missing diagram: ${project.slug}`);
+  assert.equal(exampleStepDetails[project.slug]?.length, project.process.length, `Step details must match process: ${project.slug}`);
+}
 const { productStories } = load('src/data/product-stories.ts');
 for (const product of [...models, ...additionalProducts]) {
   const story = productStories[product.slug];

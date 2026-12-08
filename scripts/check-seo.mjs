@@ -11,7 +11,7 @@ const load = loader(production);
 const { seoPages } = load('src/lib/seo.ts');
 const site = load('src/lib/site.ts');
 const { PageSchema } = load('src/components/seo/PageSchema.tsx');
-assert.equal(seoPages.length, 48);
+assert.equal(seoPages.length, 53);
 for (const field of ['path', 'title', 'description']) {
   assert.equal(new Set(seoPages.map(page => page[field])).size, seoPages.length, `Duplicate ${field}`);
 }
@@ -39,7 +39,7 @@ for (const page of seoPages) {
 }
 const serialized = PageSchema({ path: '/explore/spark', name: '</script><img>' }).props.dangerouslySetInnerHTML.__html;
 assert.ok(!serialized.includes('<'));
-assert.equal(load('src/app/sitemap.ts').default().length, 48);
+assert.equal(load('src/app/sitemap.ts').default().length, 53);
 assert.equal(load('src/app/robots.ts').default().sitemap, 'https://seo-fixture.invalid/sitemap.xml');
 
 for (const env of [

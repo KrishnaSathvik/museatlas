@@ -1,5 +1,6 @@
 import { catalog } from "@/data/catalog";
 import { projects } from "@/data/projects";
+import { exampleMedia } from "@/data/example-media";
 import { useCases } from "@/data/use-cases";
 import { guides } from "@/data/guides";
 
@@ -61,7 +62,7 @@ export const seoPages: SeoPage[] = [
     path: `/examples/${project.slug}`,
     title: `${project.title} | Muse Workflow Example`,
     description: project.summary,
-    image: `/illustrations/${project.slug}.png`,
+    image: project.illustration === null ? exampleMedia[project.slug].src : `/illustrations/${project.slug}.png`,
     imageAlt: `Illustrative workflow: ${project.title}`,
   })),
 ];

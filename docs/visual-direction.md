@@ -15,3 +15,21 @@ All 29 assets were generated with the built-in ChatGPT image tool, visually revi
 The family map, shared hosted/local architecture and ten example architectures are generated diagram images under public/diagrams; their generation records are in generated-diagrams.json. Captions, technologies and product-role descriptions remain accessible HTML. Sources render inline. All walkthroughs are illustrative rather than live model calls.
 
 The expanded-content browser review covers 25 routes at desktop and phone sizes, image decoding, overflow, all walkthrough steps, inline safety and sources, authentic example thumbnails and gallery filtering. Review screenshots and results are saved under output/review/expanded.
+
+## Pending art (December 2026)
+
+Fifteen assets are requested in `art-requests.md` and listed as `"status": "pending"` in `visual-assets.json` and `generated-diagrams.json`:
+
+- illustrations for Wonder, Ember, Spark Open, SAM 3.1 and Charm
+- illustrations and diagrams for the five new examples
+
+Until they arrive:
+
+- Projects with `illustration: null` show their authentic recipe screenshot in a 4:3 frame.
+- Projects with `diagram: null` show a text flow built from their `architecture` string.
+- Models with `illustration: null` show a fact panel.
+
+To switch an asset on:
+
+1. Delete the `null` field.
+2. Run `npm run check:user-flow`, which confirms the file exists.

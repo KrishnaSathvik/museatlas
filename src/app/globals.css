@@ -481,3 +481,5 @@
 .family-map-group a:hover strong{color:var(--signal);}
 .family-map-group a span{font-size:13px;color:var(--muted);line-height:1.45;}
 @media(max-width:380px){.family-map-groups{grid-template-columns:1fr;}}
+.screenshot-art{aspect-ratio:4/3;}.screenshot-art img{object-fit:contain;object-position:center;aspect-ratio:auto;padding:12px;}
+.text-diagram{margin:24px 0;}.text-diagram ol{list-style:none;margin:0;padding:24px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 0;border:1px solid var(--rule);border-radius:12px;background:var(--wash);}.text-diagram li{padding:10px 14px;background:white;border:1px solid var(--rule-strong);border-radius:8px;font-size:14px;color:var(--ink);}.text-diagram li+li::before{content:"→";display:inline-block;margin:0 12px 0 -26px;width:14px;color:var(--signal);}.text-diagram li+li{margin-left:28px;}.text-diagram li:first-child{border-color:var(--signal);color:var(--signal);}.text-diagram figcaption{margin-top:10px;font-size:13px;color:var(--muted);}
