@@ -9,7 +9,7 @@
 
 ## B. Navigation, comparison, pricing and RSS
 - Header: Models, Compare, Pricing, Guides, Use cases, Examples, Updates, Safety. The
-  footer lists every section plus the RSS feed.
+  footer stays compact and does not repeat the header links.
 - URLs: model pages stay at `/explore/<slug>`. The plan's `/models`, `/compare` and
   `/resources` paths are existing permanent redirects, so the new pages use `/comparison`,
   `/pricing` and `/guides`; `/compare` now redirects to `/comparison`. `check:seo` fails if a
