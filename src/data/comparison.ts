@@ -13,7 +13,7 @@ export const access: Record<string, string> = {
   voice: "Meta Model API",
   sam: "Meta Model API",
   video: "No public access yet",
-  muse: "Apps, web and messaging in the US, Canada, Singapore, Australia, the UK and the EU",
+  muse: "Apps, web and messaging in the US, Canada, Japan, Singapore, Mexico, Australia, the UK, Brazil, the EU, Switzerland, South Korea, Taiwan, Hong Kong, New Zealand and six Gulf states",
   code: "Terminal and CI, by subscription or per token",
   charm: "United States only",
 };

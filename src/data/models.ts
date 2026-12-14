@@ -25,6 +25,8 @@ export type ApiFacts = {
   longContext?: TokenPrice & { aboveInputTokens: number };
   rateLimit: string;
   endpoints: string;
+  /** An older model ID that stays available at different prices, e.g. Ember 1.0. */
+  olderVersion?: { modelId: string; standard: TokenPrice; longContext?: TokenPrice & { aboveInputTokens: number }; rateLimit: string };
 };
 
 /** A non-token price, e.g. $2.50 per 1,000 images. Drives the pricing calculator. */
@@ -74,8 +76,8 @@ export const models: MuseModel[] = [
     shortName: "Spark",
     kind: "hosted",
     group: "reasoning",
-    released: "April 8, 2026",
-    verifiedAt: "2026-12-08",
+    released: "April 8, 2026 (first version); Spark 1.3 on September 2, 2026",
+    verifiedAt: "2026-12-14",
     purpose: "Meta's model for agentic and coding work at scale, at a lower cost than Wonder.",
     summary:
       "Muse Spark is Meta's cloud-hosted model for agentic and coding work at scale: software development, computer use, tool calling and long multi-step tasks. Meta's December 2026 launch materials describe the consumer Muse agent as powered by Muse Spark, and it is one of the models available in Muse Code. Developers call it through Meta Model API, an interface that lets their software send requests to the model.",
@@ -201,13 +203,13 @@ export const models: MuseModel[] = [
     shortName: "Ember",
     kind: "hosted",
     group: "reasoning",
-    released: "November 9, 2026",
-    verifiedAt: "2026-12-08",
+    released: "November 9, 2026; version 1.1 on December 8, 2026",
+    verifiedAt: "2026-12-14",
     purpose: "Meta's smallest, most efficient model, for high-volume and repeated work.",
     summary:
-      "Muse Ember is the efficient execution model in the Muse family. It is built for bounded work that repeats many times: the sub-agent tasks, tool calls and routing inside larger agent workflows, and the same task run across thousands of images, files or records. Meta pairs it with Spark or Wonder — the larger model plans, and Ember handles the volume.",
+      "Muse Ember is the efficient execution model in the Muse family. It is built for bounded work that repeats many times: the sub-agent tasks, tool calls and routing inside larger agent workflows, and the same task run across thousands of images, files or records. Meta pairs it with Spark or Wonder — the larger model plans, and Ember handles the volume. Version 1.1, released December 8, 2026, is Meta's recommended version: it improves agentic tasks, coding subtasks and document and image understanding over 1.0, costs 30% less per input and output token, and charges the same rate at any context length.",
     howItWorks:
-      "Ember accepts the same request body as Muse Spark on the same Meta Model API endpoints. Each request picks its model with the model field, so one agent can run Wonder or Spark on its main loop and Ember on sub-agents. Requests with more than 200K input tokens are billed at long-context rates.",
+      "Ember accepts the same request body as Muse Spark on the same Meta Model API endpoints. Each request picks its model with the model field, so one agent can run Wonder or Spark on its main loop and Ember on sub-agents. Moving from muse-ember-1.0 to muse-ember-1.1 is a model ID change. Ember 1.1 has no long-context rates; Ember 1.0 still bills requests with more than 200K input tokens at higher rates.",
     bestFor: [
       "Sub-agent tasks from a main agent",
       "Tight tool loops and latency-sensitive turns",
@@ -228,24 +230,34 @@ export const models: MuseModel[] = [
     ],
     limitations: [
       "For hard single-shot coding problems, knowledge-heavy questions or visual coding, Meta recommends Spark or Wonder.",
-      "Requests over 200K input tokens cost about three times more per token; compare costs at your real input sizes.",
-      "Standard mode only on Model API.",
+      "On muse-ember-1.0, requests over 200K input tokens cost three times more per token for the whole request; muse-ember-1.1 has no such tier.",
+      "Standard mode only on Model API; neither version has a Contributor-mode variant.",
+      "Benchmark figures are Meta-reported results on Artificial Analysis evaluations; check them against your own tasks.",
     ],
     api: {
-      modelIds: ["muse-ember-1.0"],
+      modelIds: ["muse-ember-1.1", "muse-ember-1.0"],
       contextWindow: 1_048_576,
       maxOutput: 524_288,
       reasoningEffort: "\"minimal\" to \"max\"; default \"max\"",
-      standard: { input: 0.1, cachedInput: 0.004, output: 0.5 },
-      longContext: { aboveInputTokens: 200_000, input: 0.3, cachedInput: 0.012, output: 1.5 },
-      rateLimit: "3,000 requests and 4,000,000 tokens per minute",
+      standard: { input: 0.07, cachedInput: 0.002, output: 0.35 },
+      rateLimit: "150 requests and 3,000,000 tokens per minute for muse-ember-1.1 (as of December 14, 2026); 3,000 requests and 4,000,000 tokens per minute for muse-ember-1.0",
       endpoints: "Responses, Chat Completions and Messages",
+      olderVersion: {
+        modelId: "muse-ember-1.0",
+        standard: { input: 0.1, cachedInput: 0.004, output: 0.5 },
+        longContext: { aboveInputTokens: 200_000, input: 0.3, cachedInput: 0.012, output: 1.5 },
+        rateLimit: "3,000 requests and 4,000,000 tokens per minute",
+      },
     },
     specs: [
-      { label: "Availability", value: "Meta Model API · every Muse Code subscription plan" },
-      { label: "Published benchmark", value: "Meta reports a score of 36 on the Artificial Analysis Intelligence Index, about $0.13 per Index task at maximum reasoning effort." },
+      { label: "Recommended version", value: "muse-ember-1.1 (December 8, 2026). muse-ember-1.0 (November 9, 2026) remains available." },
+      { label: "Availability", value: "Meta Model API · Muse Code pay-as-you-go and every subscription plan · also offered through Google Cloud, Cloudflare, Oracle, OpenCode, OpenRouter, Vercel and Box" },
+      { label: "Introductory offer", value: "Meta made muse-ember-1.1 free on Model API from December 8 until 11:59pm Pacific Time on December 15, 2026, rate-limited to 150 requests and 3M tokens per minute. Meta’s developer blog gives the window as December 8–14; the regular rates above apply after it ends." },
+      { label: "Published benchmark", value: "Meta reports 40.8 on the Artificial Analysis Intelligence Index for Ember 1.1, at about $0.077 per Index task at maximum reasoning effort, up from 36.1 at about $0.136 for Ember 1.0." },
     ],
     sources: [
+      { label: "Muse Ember 1.1 (Meta AI Research)", href: "https://research.meta.ai/blog/muse-ember-1-1" },
+      { label: "Build with Muse Ember 1.1 (Meta developer blog)", href: "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1" },
       { label: "Introducing Muse Ember (Meta AI Research)", href: "https://research.meta.ai/blog/muse-ember" },
       { label: "Start building with Muse Ember", href: "https://dev.meta.ai/resources/blog/build-with-muse-ember" },
       { label: "Muse Ember documentation", href: "https://dev.meta.ai/docs/muse-ember" },

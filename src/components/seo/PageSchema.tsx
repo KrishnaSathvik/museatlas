@@ -4,7 +4,7 @@ import { getSeoPage } from "@/lib/seo";
 const sectionNames: Record<string, string> = {
   "/explore": "Explore", "/use-cases": "Use cases", "/examples": "Examples",
   "/how-it-works": "How it works", "/safety": "Safety", "/updates": "Updates",
-  "/comparison": "Compare", "/pricing": "Pricing", "/guides": "Guides",
+  "/comparison": "Compare", "/pricing": "Pricing", "/guides": "Guides", "/about": "About",
 };
 
 export function PageSchema({ path, name }: { path: string; name?: string }) {

@@ -53,6 +53,8 @@ export function specRows(entry: MuseModel) {
       WEB_SEARCH_NOTE,
     ];
     rows.push({ label: "API pricing", value: pricing.join(" ") });
+    const older = api.olderVersion;
+    if (older) rows.push({ label: `Pricing for ${older.modelId}`, value: `${formatPrice(older.standard)}${older.longContext ? ` for requests up to ${tokens.format(older.longContext.aboveInputTokens)} input tokens; ${formatPrice(older.longContext)} above that, for the whole request` : ""}.` });
     rows.push({ label: "Rate limits", value: api.rateLimit });
     rows.push({ label: "Endpoints", value: api.endpoints });
   }

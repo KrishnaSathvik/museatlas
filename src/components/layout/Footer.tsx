@@ -18,7 +18,7 @@ const sources = [
 
 export function Footer() {
   return <footer className="site-footer" id="sources"><div className="container-wide footer-compact">
-    <div><Link href="/" className="brand-lockup font-display font-bold text-lg"><Image src="/brand/muse-icon.png" alt="" width={48} height={48} className="brand-icon" /><span>Muse Atlas</span></Link><p>Independent guide. Not affiliated with Meta.</p></div>
+    <div><Link href="/" className="brand-lockup font-display font-bold text-lg"><Image src="/brand/muse-icon.png" alt="" width={48} height={48} className="brand-icon" /><span>Muse Atlas</span></Link><p>Independent guide. Not affiliated with Meta. <Link href="/about">About this guide</Link></p></div>
     <FooterLinks sources={Array.from(new Map(sources.map(source => [source.href, source])).values())}/>
   </div></footer>;
 }

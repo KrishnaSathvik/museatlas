@@ -26,7 +26,7 @@ export default function PricingPage() {
 
     <section className="guide-section" id="calculator">
       <h2>Estimate a monthly bill</h2>
-      <p className="section-lede">Describe a typical request and how many you send. The calculator applies each model’s published rates, including cached input, Ember’s long-context rate and separately billed web search.</p>
+      <p className="section-lede">Describe a typical request and how many you send. The calculator applies each model’s published rates, including cached input, Spark’s Contributor-mode rate and separately billed web search.</p>
       <PricingCalculator tokenModels={tokenModels} meterModels={meterModels}/>
     </section>
 
@@ -42,7 +42,19 @@ export default function PricingPage() {
           <td>{usd(api.standard.cachedInput)}{api.longContext && <><br/><small>{usd(api.longContext.cachedInput)} above {api.longContext.aboveInputTokens / 1000}K input</small></>}</td>
           <td>{usd(api.standard.output)}{api.longContext && <><br/><small>{usd(api.longContext.output)} above {api.longContext.aboveInputTokens / 1000}K input</small></>}</td>
           <td>{api.contributor ? `${usd(api.contributor.input)} / ${usd(api.contributor.cachedInput)} / ${usd(api.contributor.output)}` : "Not available"}</td>
-        </tr>)}</tbody>
+        </tr>).flatMap((row, index) => {
+          const older = tokenModels[index].api.olderVersion;
+          if (!older) return [row];
+          const tier = (price: number) => older.longContext && <><br/><small>{usd(price)} above {older.longContext.aboveInputTokens / 1000}K input</small></>;
+          return [row, <tr key={older.modelId}>
+            <th scope="row"><Link href={`/explore/${tokenModels[index].slug}`}>{tokenModels[index].name}</Link> <small>(older version)</small></th>
+            <td><code>{older.modelId}</code></td>
+            <td>{usd(older.standard.input)}{tier(older.longContext?.input ?? 0)}</td>
+            <td>{usd(older.standard.cachedInput)}{tier(older.longContext?.cachedInput ?? 0)}</td>
+            <td>{usd(older.standard.output)}{tier(older.longContext?.output ?? 0)}</td>
+            <td>Not available</td>
+          </tr>];
+        })}</tbody>
       </table></div>
       <div className="comparison-table"><table>
         <caption>Image, speech and vision models</caption>
