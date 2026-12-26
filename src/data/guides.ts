@@ -1,5 +1,5 @@
 import { formatRate as usd, getEntry } from "./catalog";
-import type { MuseModel, Source } from "./models";
+import type { Fact, MuseModel, Source } from "./models";
 
 export type CodeSample = { label: string; language: string; code: string };
 export type GuideSection = {
@@ -7,6 +7,7 @@ export type GuideSection = {
   paragraphs?: string[];
   list?: string[];
   steps?: string[];
+  rows?: Fact[];
   code?: CodeSample[];
   /** Short note shown under code samples. */
   note?: string;
@@ -29,65 +30,63 @@ function entry(slug: string): MuseModel {
   if (!found) throw new Error(`Guide references unknown catalog entry: ${slug}`);
   return found;
 }
-const spec = (slug: string, label: string) => {
-  const value = entry(slug).specs.find(row => row.label === label)?.value;
-  if (!value) throw new Error(`Guide references missing spec ${slug}/${label}`);
-  return value;
-};
 const price = (slug: string) => {
   const api = entry(slug).api!;
-  return `${usd(api.standard.input)} input and ${usd(api.standard.output)} output per million tokens`;
+  return `${usd(api.standard.input)} in and ${usd(api.standard.output)} out per million tokens`;
+};
+const section = (slug: string, id: string) => {
+  const found = entry(slug).sections?.find(item => item.id === id);
+  if (!found) throw new Error(`Guide references missing section ${slug}/${id}`);
+  return found;
 };
 
-const QUICKSTART: Source = { label: "Quickstart (Meta Model API)", href: "https://dev.meta.ai/docs/quickstart" };
-const AUTH: Source = { label: "Authentication (Meta Model API)", href: "https://dev.meta.ai/docs/authentication" };
-const PRICING: Source = { label: "API pricing and rate limits", href: "https://dev.meta.ai/docs/pricing-rate-limits" };
+const QUICKSTART: Source = { label: "Quickstart (Meta)", href: "https://dev.meta.ai/docs/quickstart" };
+const AUTH: Source = { label: "API keys (Meta)", href: "https://dev.meta.ai/docs/authentication" };
+const PRICING: Source = { label: "API prices and limits (Meta)", href: "https://dev.meta.ai/docs/pricing-rate-limits" };
 const CHOOSE: Source = { label: "Choose a model (Meta)", href: "https://dev.meta.ai/docs/choose-a-model" };
 
-const spark = entry("spark"), wonder = entry("wonder"), ember = entry("ember");
+const spark = entry("spark"), wonder = entry("wonder"), ember = entry("ember"), older = ember.api!.olderVersion!;
 
 export const guides: Guide[] = [
   {
     slug: "using-muse",
     audience: "using",
-    title: "Getting started with the Muse app",
-    summary: "Where Muse is available, where you can use it, what it costs and how to stay in control of what it does.",
-    seoTitle: "How to Use Meta Muse: Availability, Apps, Cost & Controls",
-    seoDescription: "A practical guide to the Muse app: which countries it is in, the apps and devices it runs on, what is free, voice and Spaces, and the approvals that keep you in control.",
+    title: "Getting started with Muse",
+    summary: "How to get the app, what to ask first and which settings to check.",
+    seoTitle: "How to Use Meta Muse: Get the App, First Tasks, Settings",
+    seoDescription: "Start using Meta’s Muse app: how to get it on your phone, computer or WhatsApp, what to ask first, what is free and which privacy settings to check.",
     verifiedAt: entry("muse").verifiedAt,
     sections: [
-      { heading: "Check that Muse is available to you", paragraphs: [spec("muse", "Where it is available"), "Features roll out by country, so something announced in the US can take weeks or months to reach other regions."] },
-      { heading: "Pick where to use it", paragraphs: [spec("muse", "Apps and surfaces")] },
-      { heading: "Know what it costs", paragraphs: [spec("muse", "Consumer pricing"), `Muse Charm, a pocket device for talking to your Muse, is sold separately: ${spec("charm", "Price")}, in the US only.`] },
-      { heading: "Try the main features", list: [
-        "Give it a goal: describe the outcome you want, such as planning a trip, and Muse works through the steps, using its own cloud computer and the accounts you connect.",
-        `Talk to it: ${spec("muse", "Voice and avatars")}`,
-        `Build a space: ${spec("muse", "Spaces")}`,
-        "Review what it remembers: you can see activity history and edit saved memory.",
+      { heading: "Get the app", steps: section("muse", "get-it").steps },
+      { heading: "Start with something small", paragraphs: ["Pick a job where a mistake doesn’t matter, so you can see how it works. For example:"], list: [
+        "“Find three quiet cafes near me that open before 8.”",
+        "“Turn this recipe into a shopping list for six people.”",
+        "“Look at my calendar and suggest two evenings for dinner with Sam.”",
       ] },
-      { heading: "Stay in control", paragraphs: [`${spec("muse", "Control")}. Connect only the accounts a task needs, read what Muse proposes before you approve it, and check important results yourself.`, "The Safety page explains the workspace, credentials and approvals in more detail."] },
+      { heading: "Say what you want and where to stop", paragraphs: ["Muse does better with a clear goal and a limit. “Find flights to Denver under $300 and show me before you book” works better than “help with my trip”."] },
+      { heading: "Know what is free", paragraphs: ["The free version has a weekly limit. When you reach it, wait for the next week or pay $20 or $100 a month for more. You can see how much you have left in the app’s settings."] },
+      { heading: "Check these settings on day one", rows: section("muse", "your-data").rows },
     ],
-    sources: entry("muse").sources.filter(source => /about\.fb\.com|ai\.meta\.com|introducing\.muse/.test(source.href)),
-    next: [{ href: "/explore/muse", label: "Everything about Muse" }, { href: "/safety", label: "Privacy and permissions" }, { href: "/explore/charm", label: "Muse Charm" }],
+    sources: entry("muse").sources.filter(source => /launch \(Meta\)|website|Help Center|Interests/.test(source.label)),
+    next: [{ href: "/explore/muse", label: "Prices and countries" }, { href: "/use-cases/personal-productivity", label: "More things to ask" }, { href: "/safety", label: "Safety and privacy" }],
   },
   {
     slug: "quickstart",
     audience: "building",
-    title: "Make your first Meta Model API request",
-    summary: "Get a key, send a request to Muse Spark with curl, Python or TypeScript, and switch models by changing one string.",
-    seoTitle: "Meta Model API Quickstart: First Muse Spark Request",
-    seoDescription: "Make your first Meta Model API call: create a key, set MODEL_API_KEY and call muse-spark-1.3 with curl, the OpenAI Python SDK or TypeScript, then switch to Wonder or Ember.",
-    verifiedAt: "2026-12-14",
+    title: "Make your first API request",
+    summary: "Get a key, send a request to Muse Spark and switch to another model.",
+    seoTitle: "Meta Model API Quickstart: Your First Muse Spark Request",
+    seoDescription: "Call Meta’s Muse Spark from your own code in a few minutes. Get an API key, copy a curl, Python or TypeScript example and switch to Wonder or Ember.",
+    verifiedAt: "2026-12-26",
     sections: [
       { heading: "What you need", list: [
-        "A Model API account and an API key from the Model API dashboard (API keys → Create API key).",
+        "An account on dev.meta.ai and an API key. Create the key in the dashboard under API keys.",
         "curl, Python 3.9 or later, or Node.js 18 or later.",
-        `The base URL ${spec("spark", "Base URL")} and a model ID such as ${spark.api!.modelIds[0]}.`,
       ] },
-      { heading: "Store your key", paragraphs: ["Keep the key out of your code by exporting it as an environment variable. Every request sends it as a Bearer token."], code: [
+      { heading: "Save your key", paragraphs: ["Keep the key out of your code. Store it in your terminal like this:"], code: [
         { label: "Shell", language: "bash", code: "export MODEL_API_KEY=\"your-key\"" },
       ] },
-      { heading: "Send a request", paragraphs: ["Meta Model API is compatible with the OpenAI Responses and Chat Completions formats, so the OpenAI SDKs work once you point them at Meta’s base URL."], code: [
+      { heading: "Send a request", paragraphs: ["Meta’s API works with the OpenAI libraries, so you only change the address and the model name."], code: [
         { label: "curl", language: "bash", code: `curl -X POST "https://api.meta.ai/v1/responses" \\
   -H "Authorization: Bearer $MODEL_API_KEY" \\
   -H "Content-Type: application/json" \\
@@ -95,7 +94,8 @@ export const guides: Guide[] = [
     "model": "muse-spark-1.3",
     "input": "What is the capital of France?"
   }'` },
-        { label: "Python", language: "python", code: `import os
+        { label: "Python", language: "python", code: `# pip install openai
+import os
 from openai import OpenAI
 
 client = OpenAI(
@@ -107,8 +107,9 @@ response = client.responses.create(
     model="muse-spark-1.3",
     input="What is the capital of France?",
 )
-print(response.model_dump_json(indent=2))` },
-        { label: "TypeScript", language: "typescript", code: `import OpenAI from "openai";
+print(response.output_text)` },
+        { label: "TypeScript", language: "typescript", code: `// npm install openai
+import OpenAI from "openai";
 
 const apiKey = process.env.MODEL_API_KEY;
 if (!apiKey) throw new Error("MODEL_API_KEY is not set");
@@ -119,104 +120,123 @@ const response = await client.responses.create({
   model: "muse-spark-1.3",
   input: "What is the capital of France?",
 });
-console.log(JSON.stringify(response, null, 2));` },
-      ], note: "Adapted from Meta’s quickstart; install the SDK first with pip install openai or npm install openai. The OpenAI SDK does not read MODEL_API_KEY on its own, so pass it explicitly. Muse Atlas has not run these against a live account." },
+console.log(response.output_text);` },
+      ], note: "Based on Meta’s own quickstart." },
       { heading: "Switch models", paragraphs: [
-        `${wonder.name}, ${spark.name} and ${ember.name} accept the same request on the same endpoints (${spark.api!.endpoints}), so changing models is a change to the model field: ${wonder.api!.modelIds[0]}, ${spark.api!.modelIds[0]} or ${ember.api!.modelIds[0]}. Only Spark has Contributor-mode IDs, such as ${spark.api!.contributorIds![0]}; Wonder and Ember run in Standard mode only.`,
-        "Tools built for Anthropic’s Messages format can use the Messages endpoint instead, pointed at https://api.meta.ai with the same key.",
-      ] },
-      { heading: "Use it from a coding agent", paragraphs: ["Most coding agents and frameworks that accept an OpenAI-compatible provider need three values: the base URL https://api.meta.ai/v1, your MODEL_API_KEY and a model ID. Meta lists LangChain, LlamaIndex, Vercel AI SDK and Continue among the tools this works with."] },
+        "Spark, Wonder and Ember take the same request. Change the model name and nothing else:",
+      ], rows: [spark, wonder, ember].map(model => ({ label: model.api!.modelIds[0], value: `${model.name}: ${price(model.slug)}` })) },
+      { heading: "Use it in a coding tool", paragraphs: ["Most coding tools that accept an “OpenAI-compatible” provider ask for three things: the address https://api.meta.ai/v1, your key and a model name. Tools made for Anthropic’s format can use https://api.meta.ai with the same key."] },
     ],
-    sources: [QUICKSTART, AUTH, { label: "Build with Muse Spark (Meta AI developers blog)", href: "https://developer.meta.com/ai/resources/blog/build-with-muse-spark/" }],
-    next: [{ href: "/guides/choose-a-model", label: "Choose the right model" }, { href: "/pricing", label: "Estimate your costs" }],
+    sources: [QUICKSTART, AUTH, PRICING],
+    next: [{ href: "/guides/choose-a-model", label: "Which model should I use?" }, { href: "/pricing", label: "Work out your costs" }],
   },
   {
     slug: "choose-a-model",
     audience: "building",
-    title: "Choose a Muse model",
-    summary: "A short decision guide: hosted or self-hosted, then capability against cost, then the media models for images, speech and segmentation.",
-    seoTitle: "Which Muse Model Should I Use? Wonder vs Spark vs Ember",
-    seoDescription: "Decide between Muse Wonder, Spark and Ember, Glimmer and Spark Open, and the Image, Voice and SAM models, with current prices and the tradeoffs that matter.",
-    verifiedAt: "2026-12-14",
+    title: "Which Muse model should I use?",
+    summary: "A quick answer for each kind of job, with prices.",
+    seoTitle: "Which Muse Model Should I Use? Wonder, Spark or Ember",
+    seoDescription: "Start with Muse Spark, move up to Wonder for the hardest work, or use Ember for cheap repeated jobs. Plus the models for images, video, voice and home use.",
+    verifiedAt: "2026-12-26",
     sections: [
-      { heading: "First: hosted or on your own hardware?", paragraphs: [
-        "Use Meta Model API when you want Meta to run the model and bill per use. Download open weights when data must stay inside your infrastructure, you need to fine-tune, or you want no per-token bill.",
-        `For your own hardware, ${entry("glimmer").shortName} (${spec("glimmer", "Size").split(",")[0]}, ${spec("glimmer", "License")}) fits a workstation; ${entry("spark-open").shortName} (${spec("spark-open", "Parameters")}, ${spec("spark-open", "License").split(",")[0]}) needs data-center GPUs or a hosted provider.`,
+      { heading: "The short answer", paragraphs: ["Start with Spark. If the results aren’t good enough, try Wonder. If they are good and the bill is too high, try Ember."], rows: [
+        { label: "Spark", value: `Most coding and multi-step work. ${price("spark")}.`, href: "/explore/spark" },
+        { label: "Wonder", value: `The hardest and longest jobs. ${price("wonder")}.`, href: "/explore/wonder" },
+        { label: "Ember", value: `Simple jobs you repeat many times. ${price("ember")}.`, href: "/explore/ember" },
       ] },
-      { heading: "Hosted: pick by capability and cost", list: [
-        `${wonder.name} — Meta’s most capable model, for complex software engineering and long-horizon agent work. ${price("wonder")}. In preview.`,
-        `${spark.name} — the general choice for agentic and coding work at scale. ${price("spark")}, or less in Contributor mode.`,
-        `${ember.name} — the smallest and cheapest, for sub-agents, routing and high-volume repeated tasks. ${price("ember")} on ${ember.api!.modelIds[0]}, at any input length.`,
-      ], paragraphs: ["A common pattern is to start on Spark, move the hardest steps to Wonder, and move repetitive steps to Ember once you can measure quality on them."] },
-      { heading: "Media, speech and vision", list: [
-        `Generate or edit images: ${entry("image").name} — ${spec("image", "API pricing").split(";")[0].split(",")[0]}.`,
-        `Turn speech into text: ${entry("voice").name} — ${spec("voice", "API pricing").split(";")[0]}.`,
-        `Find, cut out or track objects: ${entry("sam").name} — ${spec("sam", "API pricing")}.`,
-        `Generate video: ${entry("video").name} is announced but has no public API yet.`,
+      { heading: "To keep everything on your own machine", rows: [
+        { label: "Glimmer", value: "Free. Runs on a good laptop or desktop.", href: "/explore/glimmer" },
+        { label: "Spark Open", value: "Free to download, but needs a server with several data-center graphics cards.", href: "/explore/spark-open" },
       ] },
-      { heading: "Not building anything?", paragraphs: ["If you want an assistant rather than an API, use the Muse app; for coding in a terminal, use Muse Code, which lets you choose between Wonder, Spark and Ember inside one tool."] },
+      { heading: "For pictures, video and voice", rows: [
+        { label: "Make or edit pictures", value: "Muse Image, $0.01 each", href: "/explore/image" },
+        { label: "Make or edit video", value: "Muse Video, $0.08 a second", href: "/explore/video" },
+        { label: "Turn speech into text", value: "Muse Voice Transcribe, $0.18 an hour", href: "/explore/voice" },
+        { label: "Build an app that talks", value: "Muse Realtime Voice, $0.02 a minute", href: "/explore/voice" },
+        { label: "Find objects in a photo", value: "SAM 3.1, $2.50 per 1,000 images", href: "/explore/sam" },
+      ] },
+      { heading: "Not a developer?", paragraphs: ["You don’t need to pick a model. Use the Muse app for everyday tasks, or Muse Code if you want help with a coding project."] },
     ],
-    sources: [CHOOSE, PRICING],
-    next: [{ href: "/comparison", label: "Compare every model" }, { href: "/guides/agent-architecture", label: "Combine models in one agent" }],
+    sources: [CHOOSE, PRICING, { label: "All models (Meta)", href: "https://dev.meta.ai/docs/models" }],
+    next: [{ href: "/comparison", label: "Compare every model" }, { href: "/guides/quickstart", label: "Make your first request" }],
   },
   {
     slug: "control-costs",
     audience: "building",
-    title: "Control your Model API costs",
-    summary: "Seven levers that change the bill the most: model choice, Contributor mode, caching, the Ember version, reasoning effort, web search and rate limits.",
-    seoTitle: "Reduce Meta Model API Costs: Caching, Contributor Mode & Ember",
-    seoDescription: "Practical ways to cut Meta Model API costs: route work to Ember, use Spark Contributor mode, reuse cached prefixes, move to Ember 1.1, tune reasoning effort and watch web search.",
-    verifiedAt: "2026-12-14",
+    title: "Spend less on the API",
+    summary: "Five ways to lower your bill, starting with the ones that save the most.",
+    seoTitle: "How to Lower Your Meta Model API Bill: Six Ways",
+    seoDescription: "Five ways to spend less on Meta’s Muse API: use Ember for simple steps, reuse the start of your prompt, move to Ember 1.1, turn down thinking and watch web searches.",
+    verifiedAt: "2026-12-26",
     sections: [
-      { heading: "1. Send each step to the cheapest model that does it well", paragraphs: [`Output tokens cost ${usd(wonder.api!.standard.output)} per million on Wonder, ${usd(spark.api!.standard.output)} on Spark and ${usd(ember.api!.standard.output)} on Ember. Measure quality per step, and move steps down a tier when the cheaper model holds up.`] },
-      { heading: "2. Consider Contributor mode for Spark", paragraphs: [`The -contributor model IDs (${spark.api!.contributorIds!.join(", ")}) cost ${usd(spark.api!.contributor!.input)} input and ${usd(spark.api!.contributor!.output)} output per million tokens, in exchange for permission for Meta to train future models on your prompts, files and responses. Do not use it for data you are not allowed to share. Contributor variants have lower rate limits, and Contributor mode is not offered for Wonder or Ember on Model API.`] },
-      { heading: "3. Reuse prompt prefixes", paragraphs: ["When the start of a prompt matches a cached prefix, those tokens bill at the cached-input rate — a fraction of the normal input price. Put stable content such as instructions, tool definitions and reference documents first and the changing part last. The cached_tokens field in each response shows how many tokens came from the cache."] },
-      { heading: "4. Move Ember work to Ember 1.1", paragraphs: [`${ember.api!.modelIds[0]} costs ${usd(ember.api!.standard.input)} input and ${usd(ember.api!.standard.output)} output per million tokens at any input length. The older ${ember.api!.olderVersion!.modelId} bills a request with more than ${ember.api!.olderVersion!.longContext!.aboveInputTokens / 1000}K input tokens at its long-context rates (${usd(ember.api!.olderVersion!.longContext!.input)} input, ${usd(ember.api!.olderVersion!.longContext!.output)} output) for the whole request, cached tokens included, and a conversation continued with previous_response_id counts its history as input. Both versions take the same request body, so switching is a model ID change. Wonder and Spark have no long-context premium either.`] },
-      { heading: "5. Tune reasoning effort", paragraphs: [`Reasoning effort runs from "minimal" to "max". Wonder and Ember default to "max" and Spark to "high"; lower effort usually means fewer output tokens and faster answers for simple steps.`] },
-      { heading: "6. Count web searches", paragraphs: ["Web search grounding is billed at $2.50 per 1,000 queries on top of tokens. An agent that searches on every turn can spend more on search than on tokens."] },
-      { heading: "7. Plan around rate limits", paragraphs: [`Limits are per team, not per key: ${spark.api!.rateLimit} for Spark. Retry rejected requests with backoff, and read the rate-limit headers before you scale up.`] },
+      { heading: "1. Use the cheapest model that does the job", paragraphs: [`For every million tokens of output, Wonder costs ${usd(wonder.api!.standard.output)}, Spark ${usd(spark.api!.standard.output)} and Ember ${usd(ember.api!.standard.output)}. Try each step of your app on Ember first, and move up only where the answers aren’t good enough.`] },
+      { heading: "2. Keep the start of your prompt the same", paragraphs: [`When a request starts with the same text as an earlier one, Meta charges much less for that part. On Spark it is ${usd(spark.api!.standard.cachedInput)} instead of ${usd(spark.api!.standard.input)} per million tokens. Put instructions and documents first, and the part that changes last.`] },
+      { heading: "3. Move from Ember 1.0 to 1.1", paragraphs: [`Version 1.1 costs 30% less. Version 1.0 also charges three times more once a request is over 200,000 tokens. Change ${older.modelId} to ${ember.api!.modelIds[0]} and leave the rest of your code as it is.`] },
+      { heading: "4. Turn down the thinking level", paragraphs: ["Wonder and Ember think as hard as they can unless you tell them not to, and you pay for that thinking. For simple steps, set the reasoning effort to “low” or “minimal”."] },
+      { heading: "5. Count web searches", paragraphs: ["Each 1,000 searches cost $2.50 on top of tokens. An app that searches on every message can spend more on searches than on the model."] },
+      { heading: "What happened to contributor pricing", paragraphs: ["Meta used to offer cheaper versions of Spark if you let it train on your requests. They left the API on December 16, 2026, and calls to them fail. Meta suggests Ember 1.1 instead."] },
     ],
-    sources: [PRICING],
-    next: [{ href: "/pricing", label: "Try the calculator" }, { href: "/guides/agent-architecture", label: "Planner and worker agents" }],
+    sources: [PRICING, { label: "Muse Ember 1.1 (Meta)", href: "https://research.meta.ai/blog/muse-ember-1-1" }],
+    next: [{ href: "/pricing", label: "Try the calculator" }, { href: "/guides/choose-a-model", label: "Which model should I use?" }],
   },
   {
     slug: "agent-architecture",
     audience: "building",
-    title: "Combine Muse models in one agent",
-    summary: "A planner-and-workers architecture: a capable model plans and checks, a cheap model runs the repeated steps, and specialist models handle images, speech and masks.",
-    seoTitle: "Muse Agent Architecture: Wonder Plans, Ember Executes",
-    seoDescription: "How to structure an agent on Meta Model API: Wonder or Spark on the main loop, Ember for sub-agents and tool calls, and Image, Voice Transcribe or SAM 3.1 as specialist tools.",
-    verifiedAt: "2026-12-14",
+    title: "Use a big model and a cheap one together",
+    summary: "Let Wonder or Spark plan the work and Ember do the repeated steps.",
+    seoTitle: "Combine Muse Models in One App: Wonder Plans, Ember Works",
+    seoDescription: "How to build an app where Muse Wonder or Spark plans and checks the work while Ember handles the small steps for less, plus image, voice and object models.",
+    verifiedAt: "2026-12-26",
     sections: [
-      { heading: "The pattern", steps: ["Receive the goal", "Plan with Wonder or Spark", "Fan out steps to Ember", "Call specialist models as tools", "Check results with the planner", "Ask a person before consequential actions"], paragraphs: ["Because the reasoning models share one request format, the model field is the only thing that changes between the planner and its workers. Meta describes this split for Ember: the larger model plans, and Ember handles the volume."] },
-      { heading: "Main loop: Wonder or Spark", paragraphs: [`Use ${wonder.shortName} when the task is long and failure is expensive — multi-file changes, long runs, recovery from errors. Use ${spark.shortName} when the plan is routine or the budget matters more. Both have a ${spark.api!.contextWindow.toLocaleString("en-US")}-token context window.`] },
-      { heading: "Workers: Ember", paragraphs: [`Give ${ember.shortName} bounded, checkable jobs: summarise one file, classify one record, call one tool and report back. It can return up to ${ember.api!.maxOutput!.toLocaleString("en-US")} output tokens. Use ${ember.api!.modelIds[0]}, which charges the same rate at any input length; the older ${ember.api!.olderVersion!.modelId} costs three times more per token once a request passes ${ember.api!.olderVersion!.longContext!.aboveInputTokens / 1000}K input tokens.`] },
-      { heading: "Specialists as tools", list: [
-        `${entry("sam").shortName} returns boxes and masks, not descriptions — let the planner decide what to segment and send that phrase to SAM.`,
-        `${entry("voice").shortName} Transcribe turns audio into text the planner can read; it does not speak.`,
-        `${entry("image").shortName} generates and edits images when the plan needs one.`,
+      { heading: "How it works", steps: [
+        "Your app sends the goal to Wonder or Spark.",
+        "That model breaks it into small, clear steps.",
+        "Ember does each step, many at the same time.",
+        "Wonder or Spark checks the results and fixes what is wrong.",
+        "A person approves anything that sends, spends or deletes.",
+      ], paragraphs: ["All three models take the same request, so your code only changes the model name."] },
+      { heading: "Which one should plan?", paragraphs: ["Use Wonder when the job is long and mistakes are expensive. Use Spark when the plan is simple or you want to spend less."] },
+      { heading: "What to give Ember", paragraphs: ["Give it jobs you can check, such as “sum up this file” or “which of these five groups does this message belong to?”. Avoid open questions that need judgment."] },
+      { heading: "Adding pictures, voice and objects", rows: [
+        { label: "SAM 3.1", value: "Finds and outlines something in a photo. Let the planning model decide what to look for.", href: "/explore/sam" },
+        { label: "Muse Voice", value: "Turns speech into text for the planning model, or talks to the user.", href: "/explore/voice" },
+        { label: "Muse Image", value: "Makes a picture when the plan needs one.", href: "/explore/image" },
       ] },
-      { heading: "Keep a person in the loop", paragraphs: ["Treat web pages, files and tool output as untrusted input that may contain instructions. Give each worker only the tools it needs, and require approval before actions that send, spend or delete. Muse Code applies the same idea with approvals and an OS sandbox."] },
+      { heading: "Stay safe", paragraphs: ["Web pages, emails and files can contain hidden instructions. Give each model only the access it needs, and ask a person before anything that can’t be undone."] },
     ],
-    sources: [CHOOSE, { label: "Muse Ember announcement (Meta AI Research)", href: "https://research.meta.ai/blog/muse-ember" }, { label: "Segmentation with SAM (Meta docs)", href: "https://dev.meta.ai/docs/sam/overview" }],
-    next: [{ href: "/how-it-works", label: "How Muse works" }, { href: "/examples/multi-agent-product-studio", label: "Multi-agent example" }],
+    sources: [CHOOSE, { label: "Muse Ember (Meta)", href: "https://research.meta.ai/blog/muse-ember" }],
+    next: [{ href: "/examples/photo-library-subagents", label: "Example: sorting 10,000 photos" }, { href: "/examples/parallel-code-porting", label: "Example: moving code to a new language" }],
   },
   {
     slug: "self-host-open-weights",
     audience: "building",
-    title: "Run Muse open weights yourself",
-    summary: "What Glimmer and Spark Open need, how their licenses differ, and when a hosted provider is the better choice.",
-    seoTitle: "Self-Hosting Muse Glimmer and Spark Open: Hardware & Licenses",
-    seoDescription: "Hardware, checkpoints and licenses for Meta’s open-weight Muse models: Glimmer 30B on a workstation, Spark Open 816B on data-center GPUs, and hosted providers.",
-    verifiedAt: "2026-12-08",
+    title: "Run Muse on your own hardware",
+    summary: "What you need for Glimmer at home or Spark Open on a server.",
+    seoTitle: "Run Muse Locally: Hardware for Glimmer 1.5 and Spark Open",
+    seoDescription: "What you need to run Meta’s downloadable Muse models: Glimmer 1.5 on a Mac or PC, or Spark Open on data-center servers. Sizes, memory, licenses and setup.",
+    verifiedAt: "2026-12-26",
     sections: [
-      { heading: "Glimmer: a workstation model", list: [spec("glimmer", "Size"), `Downloads: ${spec("glimmer", "Downloads")}.`, `License: ${spec("glimmer", "License")}.`, spec("glimmer", "Serving")] },
-      { heading: "Spark Open: a data-center model", list: [`${spec("spark-open", "Parameters")} — compute per token follows the active parameters, but all weights must be loaded into GPU memory.`, `BF16: ${spec("spark-open", "BF16 checkpoint")}`, `NVFP4: ${spec("spark-open", "NVFP4 checkpoint")}`, `License: ${spec("spark-open", "License")}. Read it before you deploy; it is not Apache 2.0.`] },
-      { heading: "Or let someone else host it", paragraphs: [`${spec("spark-open", "Hosted providers at launch")}. For a Meta-hosted equivalent, call ${spark.name} on Meta Model API instead.`] },
-      { heading: "What you take on", list: ["Security patches, monitoring and access control for the serving stack.", "Your own evaluation: quality depends on the checkpoint, quantization and runtime you choose.", "Capacity planning: context length and concurrency both need GPU memory beyond the weights."] },
+      { heading: "Which one is for you?", rows: [
+        { label: "Glimmer 1.5", value: "For a laptop, desktop or small server. Free, under the Apache 2.0 license.", href: "/explore/glimmer" },
+        { label: "Spark Open", value: "For a company with data-center servers. Free to download, under Meta’s own license.", href: "/explore/spark-open" },
+      ] },
+      { heading: "What Glimmer needs", rows: [
+        { label: "Mac", value: "Apple silicon with macOS 26.2 or later" },
+        { label: "Linux", value: "An NVIDIA or AMD graphics card" },
+        { label: "Windows", value: "Works through llama.cpp" },
+        { label: "Memory", value: "Meta says 32 GB is enough for its compressed version, even with very long documents" },
+        { label: "Disk space", value: "About 20 GB" },
+      ], note: "Install steps are on the Muse Glimmer page." },
+      { heading: "What Spark Open needs", rows: [
+        { label: "Smaller version", value: "537 GB. One server with four NVIDIA Blackwell cards." },
+        { label: "Full version", value: "1.65 TB. Eight cards such as the NVIDIA B300, with about 2 TB of graphics memory." },
+        { label: "On Macs", value: "Two or four linked Mac Studios. See Meta’s example.", href: "/examples/spark-open-on-mac" },
+      ] },
+      { heading: "Or let someone host it", paragraphs: ["Baseten, Fireworks AI, Groq, Modal, Nebius and Together AI run Spark Open for you. If you don’t need the download at all, normal Spark on Meta’s API is simpler."] },
+      { heading: "What you take on", list: ["Keeping the software up to date and secure.", "Checking that the answers are good enough for your use.", "Buying more memory if several people use it at once."] },
     ],
     sources: [...entry("glimmer").sources, ...entry("spark-open").sources],
-    next: [{ href: "/explore/glimmer", label: "Muse Glimmer" }, { href: "/explore/spark-open", label: "Muse Spark Open" }],
+    next: [{ href: "/explore/glimmer", label: "Install Glimmer" }, { href: "/examples/local-code-review-with-glimmer", label: "Example: private code review" }],
   },
 ];
 

@@ -8,21 +8,19 @@ export type TokenUsage = {
   cachedShare: number;
   /** Web search queries across all requests. */
   searches: number;
-  mode: "standard" | "contributor";
 };
 
 export type CostBreakdown = { input: number; cachedInput: number; output: number; search: number; total: number; rate: TokenPrice; longContext: boolean };
 
-/** The per-million rates a request pays, given its input size and billing mode. */
-export function tokenRate(api: ApiFacts, mode: TokenUsage["mode"], inputTokens: number): { rate: TokenPrice; longContext: boolean } {
-  if (mode === "contributor" && api.contributor) return { rate: api.contributor, longContext: false };
+/** The per-million rates a request pays, given its input size. */
+export function tokenRate(api: ApiFacts, inputTokens: number): { rate: TokenPrice; longContext: boolean } {
   if (api.longContext && inputTokens > api.longContext.aboveInputTokens) return { rate: api.longContext, longContext: true };
   return { rate: api.standard, longContext: false };
 }
 
 /** Cost in US dollars of `requests` requests of the same shape. */
 export function tokenCost(api: ApiFacts, usage: TokenUsage): CostBreakdown {
-  const { rate, longContext } = tokenRate(api, usage.mode, usage.inputTokens);
+  const { rate, longContext } = tokenRate(api, usage.inputTokens);
   const cachedShare = Math.min(1, Math.max(0, usage.cachedShare));
   const million = 1_000_000;
   const input = usage.requests * usage.inputTokens * (1 - cachedShare) * rate.input / million;

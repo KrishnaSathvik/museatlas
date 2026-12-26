@@ -13,19 +13,19 @@ const expectations = [
   ['muse', '/explore/muse'], ['spark', '/explore/spark'], ['glimmer', '/explore/glimmer'], ['code', '/explore/code'],
   ['Muse Voice Transcribe', '/explore/voice'], ['pricing', '/pricing'],
   ['voice pricing', '/explore/voice#specifications'], ['spark pricing', '/explore/spark#specifications'],
-  ['is muse free?', '/explore/muse#specifications'], ['free', '/explore/muse#specifications'], ['how to start', '/guides'],
-  ['code pricing', '/explore/code#specifications'], ['image pricing', '/explore/image#specifications'],
-  ['small business', '/use-cases/business-workflows'], ['artifacts', '/explore/muse'], ['memory', '/explore/muse'],
+  ['is muse free?', '/explore/muse#cost'], ['free', '/explore/muse#cost'], ['how to start', '/guides'],
+  ['code pricing', '/explore/code#plans'], ['image pricing', '/explore/image#specifications'],
+  ['small business', '/use-cases/business-workflows'], ['artifacts', '/how-it-works'], ['memory', '/how-it-works'],
   ['tokens', '/explore/spark'], ['spar', '/explore/spark'], ['priv', '/safety'], ['   PRIVACY  ', '/safety'],
   ['wonder', '/explore/wonder'], ['wonder full', '/explore/wonder'], ['muse-wonder-1.0', '/explore/wonder'],
   ['ember', '/explore/ember'], ['ember pricing', '/explore/ember#specifications'], ['wonder pricing', '/explore/wonder#specifications'],
   ['spark open', '/explore/spark-open'], ['open weights', '/explore/spark-open'], ['segment anything', '/explore/sam'],
-  ['sam-3.1', '/explore/sam'], ['charm', '/explore/charm'], ['charm price', '/explore/charm#specifications'],
+  ['sam-3.1', '/explore/sam'], ['charm', '/explore/charm'], ['charm price', '/explore/charm#buy'],
   ['spaces', '/explore/muse'], ['muse ember', '/explore/ember'],
   ['compare', '/comparison'], ['wonder vs spark', '/comparison'], ['pricing calculator', '/pricing'], ['cost calculator', '/pricing'],
   ['api key', '/guides/quickstart'], ['quickstart', '/guides/quickstart'], ['guides', '/guides'],
   ['self hosting', '/guides/self-host-open-weights'], ['choose a model', '/guides/choose-a-model'], ['reduce costs', '/guides/control-costs'],
-  ['how to use muse', '/guides/using-muse'], ['glimmer pricing', '/pricing'], ['how it works', '/how-it-works'],
+  ['how to use muse', '/guides/using-muse'], ['glasses', '/use-cases/smart-devices'], ['carplay', '/use-cases/smart-devices'], ['charm canada', '/explore/charm'], ['muse device', '/explore/charm'], ['realtime voice', '/explore/voice'], ['muse video 2', '/explore/video'], ['countries', '/explore/muse'], ['india', '/explore/muse'], ['is muse safe', '/safety'], ['video pricing', '/explore/video#specifications'], ['glimmer pricing', '/pricing'], ['how it works', '/how-it-works'],
 ];
 for (const [query, expected] of expectations) {
   const hits = searchGuide(query);
@@ -35,13 +35,12 @@ for (const [query, expected] of expectations) {
   console.log(`${query} → ${hits[0].href}`);
 }
 assert.ok(!searchGuide('spark pricing')[0].hint.includes('transcription'));
-assert.ok(searchGuide('code pricing')[0].hint.includes('$5/month'));
-assert.ok(searchGuide('code pricing')[0].hint.includes('$200/month'));
+assert.ok(searchGuide('code pricing')[0].hint.includes('$5 to $200 a month'));
 assert.ok(searchGuide('wonder pricing')[0].hint.includes('$4.00 input'));
-assert.ok(searchGuide('ember pricing')[0].hint.includes('$0.002 cached input'), 'Sub-cent rates must not be rounded');
+assert.ok(searchGuide('ember pricing')[0].hint.includes('$0.002 repeated input'), 'Sub-cent rates must not be rounded');
 assert.equal(searchGuide('zzzz-no-matches-12345').length, 0);
 assert.deepEqual(searchGuide('  '), searchGuide(''));
-assert.ok(searchGuide('free').every(hit => hit.href === '/guides#official' || hit.href === '/pricing' || hit.group === 'Product specifications'));
+assert.ok(searchGuide('free').every(hit => hit.href === '/guides#official' || hit.href === '/pricing' || hit.group === 'Prices'));
 assert.ok(searchGuide('glimmer pricing')[0].hint.includes('Free to download'));
 const { productGuide } = load('src/data/product-guide.ts');
 const { models } = load('src/data/models.ts');
@@ -50,7 +49,7 @@ const { projects } = load('src/data/projects.ts');
 const { seoPages } = load('src/lib/seo.ts');
 assert.deepEqual(Array.from(productGuide.code.examples), ['parallel-worktrees', 'scheduled-monitoring']);
 for (const slug of productGuide.code.examples) {
-  assert.ok(projects.find(project => project.slug === slug).stack.some(tool => tool.startsWith('Muse Code')));
+  assert.ok(projects.find(project => project.slug === slug).madeWith.some(tool => tool.startsWith('Muse Code')));
 }
 const { catalog, specRows } = load('src/data/catalog.ts');
 assert.equal(catalog.length, models.length + additionalProducts.length);
@@ -65,19 +64,15 @@ for (const entry of catalog) {
   if (entry.illustration !== null) assert.ok(existsSync(resolve(root, 'public/illustrations', `${entry.illustration ?? `product-${entry.slug}`}.png`)), `Missing illustration: ${entry.slug}`);
 }
 const { exampleMedia } = load('src/data/example-media.ts');
-const { exampleStepDetails } = load('src/data/example-steps.ts');
 for (const project of projects) {
   const media = exampleMedia[project.slug];
   assert.ok(media && existsSync(resolve(root, 'public', media.src.slice(1))), `Missing example media: ${project.slug}`);
   if (project.illustration !== null) assert.ok(existsSync(resolve(root, 'public/illustrations', `${project.slug}.png`)), `Missing illustration: ${project.slug}`);
-  if (project.diagram !== null) assert.ok(existsSync(resolve(root, 'public/diagrams', `${project.slug}.png`)), `Missing diagram: ${project.slug}`);
-  assert.equal(exampleStepDetails[project.slug]?.length, project.process.length, `Step details must match process: ${project.slug}`);
+  assert.match(project.sourceHref, /^https:\/\/github\.com\/meta-models\//, `Example must link to Meta's code: ${project.slug}`);
+  assert.ok(project.steps.length >= 4 && project.steps.every(step => step.title && step.detail), `Steps missing: ${project.slug}`);
 }
-const { productStories } = load('src/data/product-stories.ts');
 for (const product of [...models, ...additionalProducts]) {
-  const story = productStories[product.slug];
-  assert.ok(story, `Missing story: ${product.slug}`);
-  assert.ok(productGuide[product.slug].fit || ['spark', 'wonder', 'ember', 'glimmer', 'spark-open'].includes(product.slug), `Missing fit copy: ${product.slug}`);
+  assert.ok(product.facts.length >= 3 && product.summary.length && product.canDo.length >= 3, `Product page too thin: ${product.slug}`);
   const guide = productGuide[product.slug];
   assert.ok(guide, `Missing editorial relationships: ${product.slug}`);
   assert.ok(guide.examples.every(slug => projects.some(project => project.slug === slug)));
@@ -105,15 +100,15 @@ for (const entry of catalog) {
   for (const meter of entry.meters ?? []) {
     const text = specRows(entry).find(row => row.label === 'API pricing')?.value ?? '';
     assert.ok(text.includes(`$${meter.price.toFixed(2)}`), `Meter price not in spec text: ${entry.slug} ${meter.label}`);
+    if (entry.price) assert.ok(entry.price.includes(`$${meter.price.toFixed(2)}`), `Meter price not in short price: ${entry.slug} ${meter.label}`);
   }
-  for (const plan of entry.plans ?? []) assert.ok(specRows(entry).some(row => row.value.includes(`${plan.name} $${plan.monthly}/month`)), `Plan missing from specs: ${plan.name}`);
 }
 const { tokenCost, meterCost } = load('src/lib/pricing.ts');
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} != ${b}`);
-const base = { requests: 1, inputTokens: 1_000_000, outputTokens: 1_000_000, cachedShare: 0, searches: 0, mode: 'standard' };
+const base = { requests: 1, inputTokens: 1_000_000, outputTokens: 1_000_000, cachedShare: 0, searches: 0 };
 const spark = catalog.find(entry => entry.slug === 'spark').api, ember = catalog.find(entry => entry.slug === 'ember').api;
 close(tokenCost(spark, base).total, spark.standard.input + spark.standard.output);
-close(tokenCost(spark, { ...base, mode: 'contributor' }).total, spark.contributor.input + spark.contributor.output);
+assert.ok(!JSON.stringify(catalog).includes('-contributor'), 'Contributor model IDs left the API on December 16, 2026');
 close(tokenCost(spark, { ...base, cachedShare: 1, outputTokens: 0 }).total, spark.standard.cachedInput);
 close(tokenCost(spark, { ...base, inputTokens: 0, outputTokens: 0, searches: 1000 }).total, 2.5);
 assert.ok(!tokenCost(ember, base).longContext, 'Ember 1.1 has one rate at any input length');
@@ -128,4 +123,17 @@ const times = updates.map(update => updateDate(update).getTime());
 assert.ok(times.every(Number.isFinite), 'Unparseable update date');
 assert.equal(JSON.stringify([...times].sort((a, b) => b - a)), JSON.stringify(times), 'Updates must be newest first');
 assert.equal(new Set(updates.map(update => update.id)).size, updates.length, 'Duplicate update id');
+const { sourceName } = load('src/lib/updates.ts');
+for (const update of updates) assert.ok(sourceName(update.href), `Update needs a named source: ${update.id}`);
+
+// Words that mean nothing to a visitor, or that describe how the site was made.
+const banned = /—|orchestrat|leverag|seamless|agentic|illustrative|this guide does not|long-horizon|frontier-scale|consequential action|inference means/i;
+const { useCases } = load('src/data/use-cases.ts');
+for (const [name, records] of Object.entries({ catalog, updates, guides, projects, useCases, seoPages })) {
+  const visit = (value, path) => {
+    if (typeof value === 'string') { if (!/^https?:|^\//.test(value) && !/\.code$/.test(path)) assert.ok(!banned.test(value), `Unclear wording at ${path}: ${value.slice(0, 120)}`); }
+    else if (value && typeof value === 'object') for (const key of Object.keys(value)) visit(value[key], `${path}.${key}`);
+  };
+  visit(records, name);
+}
 console.log('Search and product relationship checks pass.');

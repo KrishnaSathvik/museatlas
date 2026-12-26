@@ -1,24 +1,38 @@
 import { PageSchema } from "@/components/seo/PageSchema";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import Link from "next/link";
-import { Process, Symbol } from "@/components/guide/Visuals";
-import { ExampleScreenshot } from "@/components/guide/ExampleScreenshot";
-import { projects } from "@/data/projects";
+import { Symbol } from "@/components/guide/Visuals";
+import { QuickFacts } from "@/components/guide/Facts";
 import { Illustration } from "@/components/guide/Illustration";
 import { Choices } from "@/components/guide/Choices";
+import { getEntry } from "@/data/catalog";
 import { pageMetadata } from "@/lib/site";
 import { updates } from "@/data/security-updates";
 export const metadata = pageMetadata("/");
+
+const models = ["code", "spark", "wonder", "ember", "glimmer", "image", "video", "voice"];
+
 export default function HomePage() {
+  const muse = getEntry("muse")!;
+  const facts = muse.facts.map(fact => ({ ...fact, href: fact.href && `/explore/muse${fact.href}` }));
   return <main id="main" className="guide overview-compact container-wide"><PageSchema path="/"/>
-    <section className="hero-editorial"><div><p className="intro-label">An independent visual guide to Meta Muse</p><h1>Understand Meta&apos;s Muse platform.</h1><p className="hero-description">The AI, the software, and what you can do with it. Start with the whole picture.</p><div className="actions"><Link className="primary-link" href="/explore">Explore Muse <ArrowIcon/></Link></div></div><Illustration id="product-muse" alt="Concept: a request becomes work across software and a result to review" priority/></section>
-    <section id="what-is-muse" className="guide-section explanation"><div><h2>More than an answer.</h2><p className="statement">Muse is Meta’s personal AI experience. Give it a goal, and it can work with information, software and connected services to help carry the task through.</p><p>Muse is also the name of the broader family of models and tools: Wonder, Spark and Ember on Meta Model API, the open-weight Glimmer and Spark Open, Muse Code, media models, and the Muse Charm device.</p><p>For example: “Organize my trip bookings and notes into an itinerary, flag conflicts, and ask before changing anything.” Available tools and permissions determine what can be completed.</p></div><div><Process steps={["Understand","Work","Complete"]}/><div className="explain-captions"><p>Your goal<br/>Your information</p><p>Browser & files<br/>Permitted tools</p><p>A result<br/>Ready for review</p></div></div></section>
-    <section className="guide-section"><div className="section-heading"><h2>A family with different roles.</h2><Link href="/explore" className="text-link">All models and products <ArrowIcon/></Link></div><div className="product-highlights">{[{id:"wonder",title:"Wonder",text:"Take on the hardest work."},{id:"spark",title:"Spark",text:"Reason through complex work."},{id:"ember",title:"Ember",text:"Handle high-volume tasks."},{id:"glimmer",title:"Glimmer",text:"Run AI on your hardware."},{id:"code",title:"Code",text:"Build and check software."},{id:"image",title:"Image",text:"Create and refine visuals."}].map(p=><Link href={`/explore/${p.id}`} key={p.id}><Symbol kind={p.id}/><h3>{p.title}</h3><p>{p.text}</p></Link>)}</div></section>
-    <section className="guide-section" aria-labelledby="latest"><div className="section-heading"><h2 id="latest">Latest from Muse.</h2><Link href="/updates" className="text-link">All updates <ArrowIcon/></Link></div><div className="news-list">{updates.slice(0,4).map(u=><Link href={`/updates#${u.id}`} key={u.id}><span>{u.date}</span><h3>{u.title}</h3><ArrowIcon/></Link>)}</div></section>
-    <section className="guide-section" aria-labelledby="tools"><div className="section-heading"><h2 id="tools">Compare, estimate, build.</h2><Link href="/guides" className="text-link">All guides <ArrowIcon/></Link></div><div className="related-links">{[{href:"/comparison",title:"Compare every model",text:"Purpose, access, price and terms for every Muse model, product and device."},{href:"/pricing",title:"Estimate your costs",text:"A calculator for Model API workloads, plus Muse Code plans and app pricing."},{href:"/guides/quickstart",title:"Make your first request",text:"Call Muse Spark with curl, Python or TypeScript in a few minutes."}].map(t=><Link key={t.href} href={t.href}><h3>{t.title} <ArrowIcon/></h3><p>{t.text}</p></Link>)}</div></section>
-    <section className="guide-section"><div className="section-heading"><h2>Start with something you want to do.</h2><Link href="/use-cases" className="text-link">All use cases <ArrowIcon/></Link></div><Choices limit={6} compact/></section>
-    <section className="guide-section overview-process"><div className="section-heading"><h2>From a request to a result.</h2><Link className="text-link" href="/how-it-works">See how Muse works <ArrowIcon/></Link></div><Process steps={["Ask", "Understand", "Work", "Check"]}/><p>Describe your goal. Muse uses context and permitted tools to work toward it, then checks the result for you to review.</p></section>
-    <section className="guide-section featured-story"><ExampleScreenshot project={projects[0]}/><div><p className="intro-label">See Muse work</p><h2>Build it. Open it.<br/>Make it better.</h2><p>A website is more than its source code. Follow a workflow that builds a page, inspects it in a browser, and corrects the result.</p><Link className="text-link" href="/examples/browser-based-website-development">Follow the example <ArrowIcon/></Link></div></section>
-    <aside className="safety-statement"><div><h2>Capability needs control.</h2><p>Permissions, isolated environments and approval controls matter when AI works with software and connected services.</p></div><Link className="text-link" href="/safety">Safety and control <ArrowIcon/></Link></aside>
+    <section className="hero-editorial"><div><p className="intro-label">An independent guide, not made by Meta</p><h1>Meta’s Muse, explained simply.</h1><p className="hero-description">What it is, where you can get it, what it costs and what’s new.</p><div className="actions"><Link className="primary-link" href="/explore/muse">What is Muse? <ArrowIcon/></Link><Link className="text-link" href="/updates">See what’s new <ArrowIcon/></Link></div></div><Illustration id="product-muse" alt="Drawing of a person at a desk while an assistant sorts their messages, web pages and to-do list" priority/></section>
+
+    <section id="what-is-muse" className="guide-section"><h2>An assistant that does the work</h2><p className="section-lede">Muse is Meta’s personal AI assistant. Tell it to plan a trip, watch a price or fill in a form, and it opens the websites and does it. It asks before it sends or buys anything.</p><QuickFacts facts={facts}/></section>
+
+    <section className="guide-section"><h2>Ways to use it</h2><div className="feature-grid">
+      <Link className="media-tile" href="/explore/muse"><Illustration id="use-personal-productivity" alt=""/><h3>The Muse app</h3><p>On your phone, computer or WhatsApp. Free to start.</p></Link>
+      <Link className="media-tile" href="/explore/charm"><Illustration id="product-charm" alt=""/><h3>Muse Charm</h3><p>A $299 pocket device for talking to Muse. US only.</p></Link>
+      <Link className="media-tile" href="/use-cases/smart-devices"><Illustration id="use-voice" alt=""/><h3>Glasses, watch and car</h3><p>Where Muse works away from your phone.</p></Link>
+    </div></section>
+
+    <section className="guide-section" aria-labelledby="latest"><div className="section-heading"><h2 id="latest">What’s new</h2><Link href="/updates" className="text-link">All news <ArrowIcon/></Link></div><div className="news-list">{updates.slice(0, 6).map(u => <Link href={`/updates#${u.id}`} key={u.id}><span>{u.date}</span><h3>{u.title}</h3><ArrowIcon/></Link>)}</div></section>
+
+    <section className="guide-section"><div className="section-heading"><h2>What do you want to do?</h2><Link href="/use-cases" className="text-link">All ideas <ArrowIcon/></Link></div><Choices limit={6} compact/></section>
+
+    <section className="guide-section"><div className="section-heading"><h2>For developers</h2><Link href="/explore" className="text-link">All models <ArrowIcon/></Link></div><p className="section-lede">Muse is also a family of AI models you can build with or download.</p><div className="product-highlights">{models.map(slug => getEntry(slug)!).map(p => <Link href={`/explore/${p.slug}`} key={p.slug}><Symbol kind={p.slug}/><h3>{p.shortName}</h3><p>{p.purpose}</p></Link>)}</div>
+      <div className="related-links"><Link href="/guides/choose-a-model"><h3>Which model should I use? <ArrowIcon/></h3><p>A quick answer for each kind of job.</p></Link><Link href="/pricing"><h3>Prices and calculator <ArrowIcon/></h3><p>Work out what your app would cost each month.</p></Link><Link href="/guides/quickstart"><h3>Make your first request <ArrowIcon/></h3><p>Copy a working example and run it.</p></Link></div></section>
+
+    <section className="safety-statement"><div><h2>Is it safe?</h2><p>Muse can use your accounts, so it helps to know what it can see and how to limit it.</p></div><Link className="text-link" href="/safety">Safety and privacy <ArrowIcon/></Link></section>
   </main>;
 }

@@ -49,10 +49,10 @@ Run `npm run check:seo` to verify metadata, images, structured data, redirects, 
 |---|---|
 | Overview (`/`) | What Muse is, the family, latest updates |
 | Models (`/explore`, `/explore/<slug>`) | Every model, product and device, one page each |
-| Compare (`/comparison`) | Purpose, access, price, context and terms side by side |
+| Compare (`/comparison`) | What each one is for, where to use it and what it costs |
 | Pricing (`/pricing`) | Cost calculator, API prices, Muse Code plans, consumer pricing |
 | Guides (`/guides`, `/guides/<slug>`) | Using Muse, first API request, choosing a model, costs, agent architecture, self-hosting |
-| How it works | Architecture, tools, memory, computer use |
+| How it works | What happens after you ask, and common questions |
 | Use cases / Examples | Tasks and documented workflows |
 | Updates (`/updates`) | Dated announcements |
 | Safety | Permissions, environments, privacy, risks |

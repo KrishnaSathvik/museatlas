@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
     siteName: SITE_NAME,
-    images: [{ url: "/og/overview.jpg", width: 1200, height: 630, alt: "Muse Atlas — Understand Meta Muse clearly" }],
+    images: [{ url: "/og/overview.jpg", width: 1200, height: 630, alt: "Muse Atlas, a guide to Meta’s Muse" }],
   },
 };
 

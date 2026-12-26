@@ -8,6 +8,6 @@ export function GetStartedSection({ model }: { model: string }) {
     <p className="section-lede">{section.lede}</p>
     <CodeTabs samples={section.code}/>
     <ul className="plain-list">{section.points.map(point => <li key={point}>{point}</li>)}</ul>
-    <p className="get-started-sources">From {section.sources.map((source, i) => <span key={source.href}>{i ? (i === section.sources.length - 1 ? " and " : ", ") : ""}<a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a></span>)}.</p>
+    <p className="get-started-sources">Meta’s full instructions: {section.sources.map((source, i) => <span key={source.href}>{i ? " and " : ""}<a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a></span>)}.</p>
   </section>;
 }

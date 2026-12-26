@@ -2,6 +2,15 @@
 import { useState } from "react";
 import { projects, type ProjectCategory } from "@/data/projects";
 import { PageIntro, ExampleCard } from "@/components/guide/Visuals";
-const filterOptions:{label:string;categories:ProjectCategory[]}[]=[{label:"All",categories:[]},{label:"Software",categories:["software-development","web","multi-agent"]},{label:"Research",categories:["research"]},{label:"Computer tasks",categories:["computer-use","automation"]},{label:"Local AI",categories:["local-ai"]},{label:"Vision & Voice",categories:["voice","images"]}];
-const filters = filterOptions.filter(filter => !filter.categories.length || projects.some(project => project.category.some(category => filter.categories.includes(category))));
-export function ProjectsExplorer(){const [active,setActive]=useState(0);const visible=projects.filter(p=>!active||p.category.some(c=>filters[active].categories.includes(c)));return <main id="main" className="guide container-wide"><PageIntro title="See Muse in practice.">Explore examples of models and tools working together, from the first instruction to a result.</PageIntro><div className="filter-bar" aria-label="Filter examples">{filters.map((f,i)=><button key={f.label} aria-pressed={i===active} onClick={()=>setActive(i)}>{f.label}</button>)}</div><p className="result-count" aria-live="polite">{visible.length} examples</p><h2 className="sr-only">Examples</h2><div className="example-grid two">{visible.map(p=><ExampleCard key={p.slug} project={p}/>)}</div>{!visible.length&&<p>No examples in this category yet. Choose another category to explore.</p>}</main>;}
+
+const filters: { label: string; id?: ProjectCategory }[] = [{ label: "All" }, { label: "Coding", id: "coding" }, { label: "Pictures, video and voice", id: "media" }, { label: "Computer tasks", id: "computer" }, { label: "On your own computer", id: "local" }];
+
+export function ProjectsExplorer() {
+  const [active, setActive] = useState(0);
+  const id = filters[active].id;
+  const visible = projects.filter(p => !id || p.category.includes(id));
+  return <main id="main" className="guide container-wide"><PageIntro title="Examples from Meta">Things people have built with Muse models. Each one links to Meta’s free code, so you can try it yourself.</PageIntro>
+    <div className="filter-bar" role="group" aria-label="Show examples about">{filters.map((f, i) => <button key={f.label} aria-pressed={i === active} onClick={() => setActive(i)}>{f.label}</button>)}</div>
+    <h2 className="sr-only">Examples</h2><div className="example-grid" aria-live="polite">{visible.map(p => <ExampleCard key={p.slug} project={p}/>)}</div>
+  </main>;
+}

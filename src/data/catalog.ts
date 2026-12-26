@@ -1,4 +1,4 @@
-import { models, WEB_SEARCH_NOTE, type CatalogGroup, type MuseModel, type TokenPrice } from "./models";
+import { models, WEB_SEARCH_NOTE, type CatalogGroup, type Fact, type MuseModel, type TokenPrice } from "./models";
 import { additionalProducts } from "./products";
 
 /** Every model, product and device page, in display order. The single list pages, search, SEO and the footer read from. */
@@ -9,11 +9,10 @@ export function getEntry(slug: string): MuseModel | undefined {
 }
 
 export const catalogGroups: { id: CatalogGroup; title: string; description: string }[] = [
-  { id: "reasoning", title: "Reasoning models", description: "Hosted on Meta Model API. Same requests, same endpoints — pick by capability and cost." },
-  { id: "open-weight", title: "Open-weight models", description: "Download the weights and run them on hardware you control." },
-  { id: "media", title: "Media, speech and vision", description: "Generate images, transcribe speech, segment objects — and the announced video model." },
-  { id: "software", title: "Muse and Muse Code", description: "The personal agent and the coding agent built on these models." },
-  { id: "device", title: "Devices", description: "Hardware made for talking to your Muse." },
+  { id: "software", title: "Apps and devices", description: "Ready to use today. Muse Code is the one for programmers." },
+  { id: "reasoning", title: "Models for thinking and coding", description: "Run by Meta. Developers pay for what they use." },
+  { id: "open-weight", title: "Models you can download", description: "Free to download and run on your own computer or servers." },
+  { id: "media", title: "Pictures, video and voice", description: "Make and edit images and clips, work with speech, or find things in a photo." },
 ];
 
 export function entriesInGroup(group: CatalogGroup) {
@@ -29,7 +28,7 @@ export function formatRate(value: number) {
 const usd = formatRate;
 export const formatTokens = (value: number) => `${tokens.format(value)} tokens`;
 export function formatPrice(price: TokenPrice) {
-  return `${usd(price.input)} input · ${usd(price.cachedInput)} cached input · ${usd(price.output)} output per million tokens`;
+  return `${usd(price.input)} input, ${usd(price.cachedInput)} repeated input and ${usd(price.output)} output per million tokens`;
 }
 
 /** Display date for an ISO verification date, e.g. "December 8, 2026". */
@@ -37,24 +36,19 @@ export function formatVerified(iso: string) {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 }
 
-/** Specification rows: structured API facts first, then the record's own rows. */
-export function specRows(entry: MuseModel) {
+/** Detail rows: structured API facts first, then the record's own rows. */
+export function specRows(entry: MuseModel): Fact[] {
   const api = entry.api;
-  const rows: { label: string; value: string }[] = [];
+  const rows: Fact[] = [];
+  const tier = (long: NonNullable<typeof api>["longContext"]) => long ? ` for requests up to ${tokens.format(long.aboveInputTokens)} tokens, then ${formatPrice(long)}` : "";
   if (api) {
     rows.push({ label: api.modelIds.length > 1 ? "Model IDs" : "Model ID", value: api.modelIds.join(", ") });
-    if (api.contributorIds) rows.push({ label: "Contributor-mode IDs", value: api.contributorIds.join(", ") });
-    rows.push({ label: "Context window", value: `${formatTokens(api.contextWindow)} — small units used to measure model input and output` });
-    if (api.maxOutput) rows.push({ label: "Max output", value: formatTokens(api.maxOutput) });
-    rows.push({ label: "Reasoning effort", value: api.reasoningEffort });
-    const pricing = [
-      `Standard: ${formatPrice(api.standard)}${api.longContext ? ` for requests up to ${tokens.format(api.longContext.aboveInputTokens)} input tokens; ${formatPrice(api.longContext)} above that` : ""}.`,
-      api.contributor ? `Contributor mode, with permission to train on requests: ${formatPrice(api.contributor)}.` : "Standard mode only on Model API.",
-      WEB_SEARCH_NOTE,
-    ];
-    rows.push({ label: "API pricing", value: pricing.join(" ") });
+    rows.push({ label: "API pricing", value: `${formatPrice(api.standard)}${tier(api.longContext)}. ${WEB_SEARCH_NOTE}` });
     const older = api.olderVersion;
-    if (older) rows.push({ label: `Pricing for ${older.modelId}`, value: `${formatPrice(older.standard)}${older.longContext ? ` for requests up to ${tokens.format(older.longContext.aboveInputTokens)} input tokens; ${formatPrice(older.longContext)} above that, for the whole request` : ""}.` });
+    if (older) rows.push({ label: `Pricing for ${older.modelId}`, value: `${formatPrice(older.standard)}${tier(older.longContext)}.` });
+    rows.push({ label: "Context window", value: `${formatTokens(api.contextWindow)}. This is how much it can read at once.` });
+    if (api.maxOutput) rows.push({ label: "Longest answer", value: formatTokens(api.maxOutput) });
+    rows.push({ label: "Thinking levels", value: `${api.thinking.range}, set to “${api.thinking.default}” unless you change it${api.thinking.note ? `. ${api.thinking.note[0].toUpperCase()}${api.thinking.note.slice(1)}` : ""}.` });
     rows.push({ label: "Rate limits", value: api.rateLimit });
     rows.push({ label: "Endpoints", value: api.endpoints });
   }

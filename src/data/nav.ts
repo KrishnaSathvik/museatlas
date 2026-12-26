@@ -11,7 +11,7 @@ export const navLinks = [
 
 /** Every top-level section, for the footer and search. */
 export const sectionLinks = [
- { href: "/", label: "Overview" },
+ { href: "/", label: "Home" },
  ...navLinks,
  { href: "/how-it-works", label: "How it works" },
 ] as const;

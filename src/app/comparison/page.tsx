@@ -6,50 +6,44 @@ import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { OpenWeightComparison, ReasoningComparison } from "@/components/models/Comparisons";
 import { catalogGroups, formatVerified, oldestVerified } from "@/data/catalog";
 import { comparisonRows } from "@/data/comparison";
-import { productAvailability } from "@/data/availability";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata("/comparison");
 
 export default function ComparisonPage() {
   return <main id="main" className="guide container-wide"><PageSchema path="/comparison"/>
-    <PageIntro title="Compare Muse models and products">Every Muse model, product and device in one table: what each is for, where you can use it, what it costs and the terms it comes with.</PageIntro>
-    <p className="verified-note">Built from the same records as each product page. Facts checked against Meta sources on {formatVerified(oldestVerified())} or later.</p>
+    <PageIntro title="Compare everything in Muse">What each app, device and model is for, where you can use it and what it costs.</PageIntro>
+    <p className="verified-note">Checked on {formatVerified(oldestVerified())}</p>
 
     <section className="guide-section" id="all">
-      <h2>Everything at a glance</h2>
-      <div className="comparison-table wide-table"><table>
-        <caption>Muse models, products and devices. Scroll sideways on small screens.</caption>
-        <thead><tr><th scope="col">Product</th><th scope="col">Built for</th><th scope="col">Where to use it</th><th scope="col">Price</th><th scope="col">Context window</th><th scope="col">Terms</th></tr></thead>
-        {catalogGroups.map(group => {
-          const rows = comparisonRows.filter(row => row.entry.group === group.id);
-          return <tbody key={group.id}>
-            <tr className="group-row"><th scope="colgroup" colSpan={6}>{group.title}</th></tr>
-            {rows.map(({ entry, access, price, context, terms }) => <tr key={entry.slug}>
-              <th scope="row"><Link href={`/explore/${entry.slug}`}>{entry.name}</Link>{productAvailability[entry.slug] && <span className="availability-label">{productAvailability[entry.slug]}</span>}</th>
-              <td>{entry.purpose}</td><td>{access}</td><td>{price}</td><td>{context}</td><td>{terms}</td>
-            </tr>)}
-          </tbody>;
-        })}
+      <h2>All of Muse</h2>
+      <div className="comparison-table"><table>
+        <thead><tr><th scope="col">Name</th><th scope="col">What it is for</th><th scope="col">Where you can use it</th><th scope="col">Price</th></tr></thead>
+        {catalogGroups.map(group => <tbody key={group.id}>
+          <tr className="group-row"><th scope="colgroup" colSpan={4}>{group.title}</th></tr>
+          {comparisonRows.filter(row => row.entry.group === group.id).map(({ entry, access, price }) => <tr key={entry.slug}>
+            <th scope="row"><Link href={`/explore/${entry.slug}`}>{entry.name}</Link></th>
+            <td data-label="For">{entry.purpose}</td><td data-label="Where">{access}</td><td data-label="Price">{price}</td>
+          </tr>)}
+        </tbody>)}
       </table></div>
     </section>
 
     <section className="guide-section" id="reasoning">
       <h2>Wonder, Spark or Ember?</h2>
-      <p className="section-lede">The three reasoning models share endpoints and request formats, so you can move work between them by changing the model ID. They differ in capability and price.</p>
+      <p className="section-lede">Start with Spark. Move up to Wonder if the results aren’t good enough, or down to Ember if the job is simple and you do it a lot.</p>
       <ReasoningComparison current=""/>
     </section>
 
     <section className="guide-section" id="open-weights">
       <h2>Glimmer or Spark Open?</h2>
-      <p className="section-lede">Both are downloads you run yourself, but they are built for very different hardware and come under different licenses.</p>
+      <p className="section-lede">Both are free to download. Glimmer is for your own computer. Spark Open needs a server.</p>
       <OpenWeightComparison current=""/>
     </section>
 
     <nav className="reading-next" aria-label="Continue">
-      <Link href="/pricing">Estimate your costs <ArrowIcon/></Link>
-      <Link href="/guides/choose-a-model">How to choose a model <ArrowIcon/></Link>
-      <Link href="/explore">Explore every product <ArrowIcon/></Link>
+      <Link href="/pricing">Work out your costs <ArrowIcon/></Link>
+      <Link href="/guides/choose-a-model">Which model should I use? <ArrowIcon/></Link>
     </nav>
   </main>;
 }
