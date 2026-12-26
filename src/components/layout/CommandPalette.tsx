@@ -12,7 +12,11 @@ export function CommandPalette({ open, onClose }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (open) dialog?.showModal();
+    if (open) {
+      dialog?.showModal();
+      // showModal focuses the close button, so send the cursor to the search box.
+      dialog?.querySelector("input")?.focus();
+    }
     else dialog?.close();
     return () => dialog?.close();
   }, [open]);
