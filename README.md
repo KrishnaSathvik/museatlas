@@ -35,7 +35,7 @@ npm run start
 
 Development and production builds explicitly use Webpack because this app encountered a font-loader issue with Turbopack. The build needs access to Google Fonts; Next.js then serves the downloaded fonts locally.
 
-Configure the host to redirect the apex domain `museatlas.app` to `www.museatlas.app`, enable HTTPS, and verify the live sitemap, social previews, mobile navigation, search and footer dialogs after deployment. No deployment has been performed from this repository.
+Configure the host to redirect the apex domain `museatlas.app` to `www.museatlas.app`, enable HTTPS, and verify the live sitemap, social previews, mobile navigation, search and the footer panel after deployment. No deployment has been performed from this repository.
 
 See [production readiness review](docs/production-readiness-2026-09-30.md) for validation results and remaining manual checks.
 
